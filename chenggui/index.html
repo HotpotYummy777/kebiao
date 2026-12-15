@@ -472,7 +472,7 @@
         .course .c-room, .course .c-teacher { font-size: 10px; line-height: 1.35; }
         .course .c-time { display: none; }
         .day-head .d-name { font-size: 13.5px; white-space: nowrap; }
-        .day-head .d-date { white-space: nowrap; }
+        .day-head .d-date { white-space: normal; line-height: 1.25; }
         .gutter .g-num { font-size: 12.5px; }
         .gutter .g-time { font-size: 9px; }
         .today { padding: 16px; border-radius: 24px; }
@@ -937,7 +937,7 @@
           var isToday = inTerm && viewWeek === curWeek && d === todayDow;
           html += '<div class="day-head' + (isToday ? " is-today" : "") + '">' +
             '<div class="d-name">' + DAY_NAMES[d - 1] + "</div>" +
-            '<div class="d-date">' + (isToday ? "今天 " : "") + fmtMD(date) + "</div></div>";
+            '<div class="d-date">' + (isToday ? "今天<br>" : "") + fmtMD(date) + "</div></div>";
         }
         // 背景格 + 节次栏
         PERIODS.forEach(function (p) {
