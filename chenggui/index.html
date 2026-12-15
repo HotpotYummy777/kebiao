@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20180%20180%27%3E%3Crect%20width%3D%27180%27%20height%3D%27180%27%20fill%3D%27%23ffedb0%27%2F%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%2796%27%20r%3D%2772%27%20fill%3D%27%23ffd968%27%20opacity%3D%270.55%27%2F%3E%3Cg%20transform%3D%27translate%2813%2016%29%20scale%281.54%29%27%3E%3Cellipse%20cx%3D%2727%27%20cy%3D%2791%27%20rx%3D%2711%27%20ry%3D%275.5%27%20fill%3D%27%23f6c445%27%2F%3E%3Cellipse%20cx%3D%2773%27%20cy%3D%2791%27%20rx%3D%2711%27%20ry%3D%275.5%27%20fill%3D%27%23f6c445%27%2F%3E%3Cpath%20d%3D%27M50%2022%20Q50%2013%2053%208%27%20fill%3D%27none%27%20stroke%3D%27%234e9a45%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3Cellipse%20cx%3D%2741%27%20cy%3D%279%27%20rx%3D%279%27%20ry%3D%275%27%20fill%3D%27%236fbf5e%27%20transform%3D%27rotate%28-28%2041%209%29%27%2F%3E%3Cellipse%20cx%3D%2762%27%20cy%3D%277%27%20rx%3D%279%27%20ry%3D%275%27%20fill%3D%27%234e9a45%27%20transform%3D%27rotate%2824%2062%207%29%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2735%27%20r%3D%2713.5%27%20fill%3D%27%23ffd23f%27%20stroke%3D%27%23e8a317%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%2735%27%20r%3D%2713.5%27%20fill%3D%27%23ffd23f%27%20stroke%3D%27%23e8a317%27%20stroke-width%3D%272.5%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2763%27%20rx%3D%2738%27%20ry%3D%2731%27%20fill%3D%27%23ffd23f%27%20stroke%3D%27%23e8a317%27%20stroke-width%3D%272.5%27%2F%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2775%27%20rx%3D%2720%27%20ry%3D%2714.5%27%20fill%3D%27%23fff3c4%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2735%27%20r%3D%278.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%2735%27%20r%3D%278.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2736%27%20r%3D%274.2%27%20fill%3D%27%2333302a%27%2F%3E%3Ccircle%20cx%3D%2768%27%20cy%3D%2736%27%20r%3D%274.2%27%20fill%3D%27%2333302a%27%2F%3E%3Ccircle%20cx%3D%2733.6%27%20cy%3D%2734.2%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2769.6%27%20cy%3D%2734.2%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%2F%3E%3Cellipse%20cx%3D%2723%27%20cy%3D%2763%27%20rx%3D%277%27%20ry%3D%274.5%27%20fill%3D%27%23ff9e9e%27%20opacity%3D%270.8%27%2F%3E%3Cellipse%20cx%3D%2777%27%20cy%3D%2763%27%20rx%3D%277%27%20ry%3D%274.5%27%20fill%3D%27%23ff9e9e%27%20opacity%3D%270.8%27%2F%3E%3Cpath%20d%3D%27M41%2060%20Q50%2068%2059%2060%27%20fill%3D%27none%27%20stroke%3D%27%238a5a12%27%20stroke-width%3D%272.8%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+    <!-- iOS 主屏幕图标只认 PNG，故另内嵌一份同款奶蛙 PNG -->
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="课表" />
+    <meta name="theme-color" content="#fff3d4" />
+    <title>课表 · 城规26-1</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fff3d4;
+        --bg-dot: rgba(196, 148, 42, 0.16);
+        --surface: #fffcf1;
+        --surface-2: #fff0c8;
+        --ink: #3d2f16;
+        --ink-2: #6f5c39;
+        --ink-3: #a08a5f;
+        --line: #f0d9a0;
+        --accent: #4e9a45;
+        --accent-deep: #3c7c35;
+        --accent-ink: #ffffff;
+        --yellow: #f6c445;
+        --today-tint: rgba(246, 196, 69, 0.22);
+        --today-bg: linear-gradient(118deg, #ffd968 0%, #ffc94d 42%, #b7dd84 100%);
+        --today-ink: #3d2f16;
+        --today-card: rgba(255, 255, 255, 0.58);
+        --today-card-border: rgba(255, 255, 255, 0.75);
+        --today-pill-bg: #3c7c35;
+        --today-pill-ink: #ffffff;
+        --widget-bg: linear-gradient(158deg, #ffe9a3 0%, #fff6d6 52%, #dff2bc 100%);
+        --now: #e5484d;
+        --shadow: 0 12px 32px rgba(166, 116, 18, 0.18);
+        --rowH: 66px;
+        --gutter: 40px;
+        --gap: 5px;
+        --c-pro: #d97706;
+        --c-persp: #7c5cd6;
+        --c-hist: #c65d21;
+        --c-eng: #0e9594;
+        --c-ideo: #d64570;
+        --c-sport: #3e9b4f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #20261a;
+          --bg-dot: rgba(246, 196, 69, 0.09);
+          --surface: #2c3322;
+          --surface-2: #363f29;
+          --ink: #f8efcd;
+          --ink-2: #dccda4;
+          --ink-3: #ab9c76;
+          --line: #4a5533;
+          --accent: #9bd487;
+          --accent-deep: #9bd487;
+          --accent-ink: #22301a;
+          --yellow: #f6c445;
+          --today-tint: rgba(246, 196, 69, 0.14);
+          --today-bg: linear-gradient(118deg, #55652a 0%, #426c35 55%, #2f5d3a 100%);
+          --today-ink: #fff6d8;
+          --today-card: rgba(255, 255, 255, 0.13);
+          --today-card-border: rgba(255, 255, 255, 0.22);
+          --today-pill-bg: #f6c445;
+          --today-pill-ink: #3d2f16;
+          --widget-bg: linear-gradient(158deg, #3a4823 0%, #2b3a20 55%, #21301c 100%);
+          --now: #ff8a8e;
+          --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+          --c-pro: #ffc95c;
+          --c-persp: #c9aaff;
+          --c-hist: #ffb27a;
+          --c-eng: #6fe0d2;
+          --c-ideo: #ff9db4;
+          --c-sport: #8fe388;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.35px);
+        background-size: 22px 22px;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 22px 16px 40px; }
+      .frog { display: block; flex: none; }
+      .frog svg { display: block; width: 100%; height: 100%; }
+
+      /* ---------- header ---------- */
+      .head { display: flex; align-items: center; gap: 14px; }
+      .head-frog { width: 66px; height: 66px; filter: drop-shadow(0 6px 10px rgba(166, 116, 18, 0.3)); }
+      .school {
+        display: inline-block; margin: 0;
+        font-size: 12.5px; font-weight: 600; color: var(--accent-deep);
+        background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+        border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+        padding: 3px 10px; border-radius: 999px; letter-spacing: 0.03em;
+      }
+      h1 { font-size: 32px; line-height: 1.15; margin: 7px 0 5px; letter-spacing: 0.01em; font-weight: 800; }
+      h1 .hl {
+        background: linear-gradient(transparent 60%, color-mix(in srgb, var(--yellow) 72%, transparent) 60%);
+        border-radius: 3px; padding: 0 2px;
+      }
+      .term { font-size: 14px; color: var(--ink-2); margin: 0; }
+      .term b { color: var(--accent-deep); font-weight: 700; }
+
+      /* ---------- today panel ---------- */
+      .today {
+        margin-top: 18px;
+        background: var(--today-bg);
+        color: var(--today-ink);
+        border: 2px solid color-mix(in srgb, var(--yellow) 55%, transparent);
+        border-radius: 26px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+        position: relative; overflow: hidden;
+      }
+      .today::after {
+        content: ""; position: absolute; right: -34px; bottom: -52px;
+        width: 150px; height: 150px; border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22); pointer-events: none;
+      }
+      .today-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; position: relative; z-index: 1; }
+      .today-date { font-size: 21px; font-weight: 800; }
+      .today-status {
+        font-size: 13px; font-weight: 700;
+        background: var(--today-pill-bg); color: var(--today-pill-ink);
+        padding: 4px 12px; border-radius: 999px;
+      }
+      .today-frog { width: 46px; height: 46px; margin-left: auto; }
+      .today-list { margin: 13px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; position: relative; z-index: 1; }
+      .today-list li {
+        --c: var(--accent);
+        display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center;
+        background: var(--today-card);
+        border: 1.5px solid var(--today-card-border);
+        border-radius: 16px; padding: 10px 14px 10px 12px; font-size: 14.5px;
+      }
+      .today-list li::before {
+        content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%;
+        background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 28%, transparent);
+      }
+      .today-list li[data-cat="pro"] { --c: var(--c-pro); }
+      .today-list li[data-cat="persp"] { --c: var(--c-persp); }
+      .today-list li[data-cat="hist"] { --c: var(--c-hist); }
+      .today-list li[data-cat="eng"] { --c: var(--c-eng); }
+      .today-list li[data-cat="ideo"] { --c: var(--c-ideo); }
+      .today-list li[data-cat="sport"] { --c: var(--c-sport); }
+      .today-list .t-time { font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+      .today-list .t-name { font-weight: 700; }
+      .today-list .t-meta { opacity: 0.82; font-size: 13px; }
+      .today-list .t-badge {
+        font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+        background: var(--now); color: #fff; white-space: nowrap;
+      }
+      .today-list .t-badge.next { background: var(--today-pill-bg); color: var(--today-pill-ink); }
+      .today-list li.is-now { border-color: var(--now); box-shadow: 0 0 0 1.5px var(--now); }
+      .today-list li.is-done { opacity: 0.62; }
+      .today-empty { margin: 10px 0 2px; font-size: 15.5px; font-weight: 600; position: relative; z-index: 1; }
+      .today-progress { margin-top: 14px; position: relative; z-index: 1; }
+      .today-progress-label {
+        display: flex; justify-content: space-between; gap: 10px;
+        font-size: 12.5px; font-weight: 700; opacity: 0.9; margin-bottom: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      .today-progress-bar {
+        height: 10px; border-radius: 99px; overflow: hidden;
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid var(--today-card-border);
+      }
+      .today-progress-fill {
+        height: 100%; border-radius: 99px;
+        background: repeating-linear-gradient(45deg, var(--accent) 0 10px,
+          color-mix(in srgb, var(--accent) 72%, var(--yellow)) 10px 20px);
+        transition: width 0.4s ease;
+      }
+
+      /* ---------- week controls ---------- */
+      .controls {
+        position: sticky; top: 0; z-index: 20;
+        margin: 20px -16px 0; padding: 10px 16px;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      }
+      .nav-btn {
+        width: 42px; height: 42px; flex: none;
+        border: 1.5px solid var(--line); border-radius: 50%;
+        background: var(--surface); font-size: 19px; line-height: 1; font-weight: 700;
+        color: var(--accent-deep);
+        display: grid; place-items: center;
+        box-shadow: 0 3px 10px rgba(166, 116, 18, 0.14);
+      }
+      .nav-btn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+      .week-select {
+        height: 42px; flex: 1 1 170px; min-width: 0;
+        border: 1.5px solid var(--line); border-radius: 999px;
+        background: var(--surface); padding: 0 16px; font-size: 15px; font-weight: 700;
+        box-shadow: 0 3px 10px rgba(166, 116, 18, 0.12);
+      }
+      .back-btn {
+        height: 42px; padding: 0 16px; flex: none;
+        border: 1.5px solid var(--accent); border-radius: 999px;
+        background: var(--accent); color: var(--accent-ink);
+        font-size: 14px; font-weight: 700;
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 40%, transparent);
+      }
+      .back-btn[hidden] { display: none; }
+      .progress { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+      .progress-bar { flex: 1; height: 9px; border-radius: 99px; background: color-mix(in srgb, var(--line) 65%, var(--surface)); overflow: hidden; }
+      .progress-fill {
+        height: 100%; border-radius: 99px; transition: width 0.3s ease;
+        background: linear-gradient(90deg, var(--yellow), var(--accent));
+      }
+
+      /* ---------- timetable grid ---------- */
+      .grid-card {
+        margin-top: 6px; background: var(--surface);
+        border: 2px solid var(--line); border-radius: 26px;
+        padding: 14px; box-shadow: var(--shadow);
+      }
+      .grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--gutter) repeat(5, minmax(0, 1fr));
+        grid-template-rows: auto repeat(4, var(--rowH)) 28px repeat(4, var(--rowH));
+        gap: var(--gap);
+      }
+      .day-head {
+        text-align: center; padding: 6px 0 7px; border-radius: 14px;
+        background: var(--surface-2);
+      }
+      .day-head .d-name { font-size: 15px; font-weight: 800; }
+      .day-head .d-date { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-top: 1px; font-weight: 600; }
+      .day-head.is-today {
+        background: linear-gradient(135deg, var(--yellow), color-mix(in srgb, var(--yellow) 55%, var(--accent)));
+        color: #3d2f16;
+        box-shadow: 0 5px 14px rgba(232, 163, 23, 0.4);
+      }
+      .day-head.is-today .d-date { color: rgba(61, 47, 22, 0.75); }
+      .corner { }
+      .gutter {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        color: var(--ink-3); border-radius: 12px;
+        background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+      }
+      .gutter .g-num { font-size: 15px; font-weight: 800; color: var(--accent-deep); line-height: 1.1; }
+      .gutter .g-time { font-size: 10px; font-variant-numeric: tabular-nums; margin-top: 2px; font-weight: 600; }
+      .cell {
+        border-radius: 12px;
+        background-color: color-mix(in srgb, var(--surface-2) 42%, transparent);
+        background-image: radial-gradient(color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1.2px);
+        background-size: 14px 14px; background-position: center;
+      }
+      .cell.is-today { background-color: var(--today-tint); }
+      .lunch {
+        grid-column: 1 / -1;
+        display: flex; align-items: center; gap: 12px;
+        color: var(--accent-deep); font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em;
+      }
+      .lunch::before, .lunch::after { content: ""; flex: 1; border-top: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+
+      .course {
+        --c: var(--accent);
+        position: relative; z-index: 2;
+        border: 1.5px solid color-mix(in srgb, var(--c) 58%, transparent);
+        background: color-mix(in srgb, var(--c) 24%, var(--surface));
+        border-radius: 16px;
+        padding: 11px 9px 8px;
+        text-align: left;
+        display: flex; flex-direction: column; gap: 3px;
+        overflow: hidden;
+        min-height: 36px;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .course::before {
+        content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 5px;
+        border-radius: 0 0 6px 6px; background: var(--c); opacity: 0.75;
+      }
+      .course:active { transform: scale(0.98); }
+      @media (hover: hover) {
+        .course:hover { box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 35%, transparent); }
+      }
+      .course[data-cat="pro"] { --c: var(--c-pro); }
+      .course[data-cat="persp"] { --c: var(--c-persp); }
+      .course[data-cat="hist"] { --c: var(--c-hist); }
+      .course[data-cat="eng"] { --c: var(--c-eng); }
+      .course[data-cat="ideo"] { --c: var(--c-ideo); }
+      .course[data-cat="sport"] { --c: var(--c-sport); }
+      .course .c-name {
+        font-size: 14px; font-weight: 800; line-height: 1.3;
+        color: color-mix(in srgb, var(--c) 78%, var(--ink));
+        word-break: break-all;
+      }
+      .course .c-room { font-size: 12px; color: var(--ink-2); line-height: 1.35; word-break: break-all; font-weight: 600; }
+      .course .c-teacher { font-size: 12px; color: var(--ink-3); line-height: 1.35; word-break: break-all; }
+      .course .c-time { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-top: auto; font-weight: 700; }
+      .course.is-now { box-shadow: 0 0 0 2.5px var(--now); }
+      .now-badge {
+        position: absolute; top: 9px; right: 7px;
+        background: var(--now); color: #fff;
+        font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      }
+      .now-line {
+        position: absolute; left: 0; right: 0; z-index: 3;
+        border-top: 2.5px solid var(--now); pointer-events: none;
+      }
+      .now-line span {
+        position: absolute; left: 0; top: -10px;
+        background: var(--now); color: #fff;
+        font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+      }
+      .grid-hint { margin: 11px 2px 0; font-size: 12.5px; color: var(--ink-3); text-align: center; font-weight: 600; }
+
+      /* ---------- course list ---------- */
+      h2 { font-size: 20px; margin: 32px 0 4px; font-weight: 800; }
+      .section-sub { font-size: 13.5px; color: var(--ink-2); margin: 0 0 14px; }
+      .list { display: grid; gap: 11px; }
+      @media (min-width: 720px) { .list { grid-template-columns: 1fr 1fr; } }
+      .row {
+        --c: var(--accent);
+        text-align: left; width: 100%;
+        background: color-mix(in srgb, var(--c) 13%, var(--surface));
+        border: 1.5px solid color-mix(in srgb, var(--c) 42%, transparent);
+        border-radius: 20px; padding: 15px 16px;
+        display: flex; gap: 12px; align-items: flex-start;
+        min-height: 36px;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .row:active { transform: scale(0.99); }
+      @media (hover: hover) {
+        .row:hover { box-shadow: 0 6px 18px color-mix(in srgb, var(--c) 28%, transparent); }
+      }
+      .row[data-cat="pro"] { --c: var(--c-pro); }
+      .row[data-cat="persp"] { --c: var(--c-persp); }
+      .row[data-cat="hist"] { --c: var(--c-hist); }
+      .row[data-cat="eng"] { --c: var(--c-eng); }
+      .row[data-cat="ideo"] { --c: var(--c-ideo); }
+      .row[data-cat="sport"] { --c: var(--c-sport); }
+      .dot {
+        flex: none; width: 16px; height: 16px; border-radius: 6px; margin-top: 4px;
+        background: var(--c);
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14), 0 3px 7px color-mix(in srgb, var(--c) 45%, transparent);
+      }
+      .row-main { flex: 1; min-width: 0; }
+      .row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+      .row-name { font-size: 16px; font-weight: 800; }
+      .chip {
+        font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+        background: color-mix(in srgb, var(--c) 20%, var(--surface));
+        color: color-mix(in srgb, var(--c) 80%, var(--ink));
+        border: 1px solid color-mix(in srgb, var(--c) 48%, transparent);
+      }
+      .chip.done { --c: var(--ink-3); }
+      .row-meta { font-size: 13px; color: var(--ink-2); line-height: 1.6; margin-top: 4px; }
+      .row-meta .unknown { color: var(--ink-3); }
+
+      footer { margin-top: 32px; font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
+      footer a { color: var(--accent-deep); padding: 6px 0; font-weight: 600; }
+
+      /* ---------- detail sheet ---------- */
+      .overlay {
+        position: fixed; inset: 0; z-index: 50;
+        background: rgba(43, 34, 12, 0.52);
+        display: none; align-items: flex-end; justify-content: center;
+      }
+      .overlay.open { display: flex; }
+      .sheet {
+        --c: var(--accent);
+        background: linear-gradient(180deg, color-mix(in srgb, var(--c) 20%, var(--surface)), var(--surface) 180px);
+        color: var(--ink);
+        width: 100%; max-width: 560px;
+        border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-bottom: none;
+        border-radius: 28px 28px 0 0;
+        padding: 10px 22px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        max-height: 86vh; overflow-y: auto;
+        animation: rise 0.22s ease;
+      }
+      @media (min-width: 640px) {
+        .overlay { align-items: center; padding: 20px; }
+        .sheet { border-radius: 28px; border-bottom: 2px solid color-mix(in srgb, var(--c) 45%, transparent); padding-bottom: 22px; }
+      }
+      @keyframes rise { from { transform: translateY(24px); } to { transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .sheet { animation: none; }
+        .course, .row, .progress-fill, .today-progress-fill { transition: none; }
+      }
+      .sheet[data-cat="pro"] { --c: var(--c-pro); }
+      .sheet[data-cat="persp"] { --c: var(--c-persp); }
+      .sheet[data-cat="hist"] { --c: var(--c-hist); }
+      .sheet[data-cat="eng"] { --c: var(--c-eng); }
+      .sheet[data-cat="ideo"] { --c: var(--c-ideo); }
+      .sheet[data-cat="sport"] { --c: var(--c-sport); }
+      .grab { width: 44px; height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--c) 55%, var(--line)); margin: 4px auto 14px; }
+      @media (min-width: 640px) { .grab { display: none; } }
+      .sheet-head { display: flex; align-items: flex-start; gap: 12px; }
+      .sheet-title { flex: 1; font-size: 23px; font-weight: 800; line-height: 1.3; margin: 0;
+        color: color-mix(in srgb, var(--c) 74%, var(--ink)); }
+      .close-btn {
+        flex: none; width: 38px; height: 38px; border-radius: 50%;
+        border: 1.5px solid var(--line); background: var(--surface);
+        font-size: 16px; line-height: 1; display: grid; place-items: center; font-weight: 700;
+      }
+      .sheet-tag {
+        display: inline-block; margin-top: 9px;
+        font-size: 12px; font-weight: 800; padding: 3px 11px; border-radius: 999px;
+        background: color-mix(in srgb, var(--c) 20%, var(--surface));
+        color: color-mix(in srgb, var(--c) 80%, var(--ink));
+        border: 1px solid color-mix(in srgb, var(--c) 48%, transparent);
+      }
+      .facts { margin: 18px 0 0; display: grid; gap: 0; }
+      .fact {
+        display: grid; grid-template-columns: 76px 1fr; gap: 12px;
+        padding: 11px 0; border-top: 1.5px dashed var(--line);
+        font-size: 15px; line-height: 1.55;
+      }
+      .fact dt { color: var(--ink-3); font-size: 13px; padding-top: 2px; font-weight: 700; }
+      .fact dd { margin: 0; font-weight: 600; }
+      .fact dd .unknown { color: var(--ink-3); font-weight: 400; }
+      .sheet-note {
+        margin: 16px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2);
+        background: color-mix(in srgb, var(--c) 12%, var(--surface-2));
+        border-radius: 16px; padding: 12px 14px;
+      }
+
+      @media (max-width: 560px) {
+        :root { --rowH: 73px; --gutter: 33px; --gap: 4px; }
+        .wrap { padding: 16px 12px 36px; }
+        .head { gap: 11px; }
+        .head-frog { width: 54px; height: 54px; }
+        h1 { font-size: 26px; }
+        .controls { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+        .grid-card { padding: 9px; border-radius: 22px; }
+        .course { padding: 10px 5px 6px; border-radius: 13px; gap: 2px; }
+        .course::before { left: 7px; right: 7px; height: 4px; }
+        .course .c-name { font-size: 12px; line-height: 1.3; }
+        .course .c-room, .course .c-teacher { font-size: 10px; line-height: 1.35; }
+        .course .c-time { display: none; }
+        .day-head .d-name { font-size: 13.5px; white-space: nowrap; }
+        .day-head .d-date { white-space: nowrap; }
+        .gutter .g-num { font-size: 12.5px; }
+        .gutter .g-time { font-size: 9px; }
+        .today { padding: 16px; border-radius: 24px; }
+        .today-frog { width: 38px; height: 38px; }
+        .week-select { font-size: 14px; padding: 0 12px; }
+        .back-btn { padding: 0 12px; font-size: 13px; }
+      }
+
+      /* ---------- home-screen widget ---------- */
+      .widget { display: none; }
+      html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { height: 100%; background: transparent; }
+      html[data-hatch-view="widget"] .wrap,
+      html[data-hatch-view="widget"] .overlay { display: none; }
+      html[data-hatch-view="widget"] .widget {
+        display: flex; flex-direction: column;
+        height: 100%; box-sizing: border-box;
+        padding: 14px 16px 16px; overflow: hidden;
+        color: var(--ink);
+        background: var(--widget-bg);
+      }
+      .w-head { display: flex; align-items: center; gap: 8px; flex: none; }
+      .w-date { flex: 1 1 auto; min-width: 0; font-size: 13.5px; line-height: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .w-date .w-week { color: var(--accent-deep); font-weight: 800; }
+      .w-md-short { display: none; }
+      .w-status {
+        flex: none; font-size: 11px; line-height: 15px; font-weight: 800;
+        color: var(--today-pill-ink); background: var(--today-pill-bg);
+        padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+      }
+      .w-status.is-now { background: var(--now); color: #fff; }
+      .w-frog { width: 32px; height: 32px; }
+      .w-list {
+        list-style: none; margin: 9px 0 0; padding: 0;
+        display: flex; flex-direction: column; gap: 7px;
+        flex: 1 1 auto; min-height: 0;
+      }
+      .w-row {
+        --c: var(--accent);
+        flex: 1 1 0; min-height: 0;
+        display: flex; align-items: center; gap: 8px; min-width: 0;
+        background: color-mix(in srgb, var(--c) 20%, var(--surface));
+        border: 1.5px solid color-mix(in srgb, var(--c) 48%, transparent);
+        border-radius: 14px; padding: 5px 10px;
+      }
+      .w-row::before {
+        content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--c); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--c) 30%, transparent);
+      }
+      .w-row[data-cat="pro"] { --c: var(--c-pro); }
+      .w-row[data-cat="persp"] { --c: var(--c-persp); }
+      .w-row[data-cat="hist"] { --c: var(--c-hist); }
+      .w-row[data-cat="eng"] { --c: var(--c-eng); }
+      .w-row[data-cat="ideo"] { --c: var(--c-ideo); }
+      .w-row[data-cat="sport"] { --c: var(--c-sport); }
+      .w-time { flex: none; font-size: 12px; line-height: 16px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+      .w-time b { color: var(--ink); font-weight: 800; }
+      .w-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; line-height: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .w-room {
+        flex: none; font-size: 11.5px; line-height: 15px; font-weight: 700;
+        color: color-mix(in srgb, var(--c) 78%, var(--ink));
+        background: color-mix(in srgb, var(--c) 16%, var(--surface));
+        padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+      }
+      .w-row.is-done { opacity: 0.5; }
+      .w-row.is-now { border-color: var(--now); box-shadow: 0 0 0 1.5px var(--now); }
+      .w-row.is-now .w-name { color: var(--now); }
+      .w-empty {
+        flex: 1 1 auto; min-height: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; gap: 2px; padding-top: 4px;
+      }
+      .w-empty-frog { width: 52px; height: 52px; margin-bottom: 4px; }
+      .w-empty-title { font-size: 16px; line-height: 21px; font-weight: 800; }
+      .w-empty-sub { font-size: 12px; line-height: 16px; color: var(--ink-2); font-weight: 600; }
+
+      /* small / watch: name + room on top line, time underneath; cards stretch to fill */
+      html[data-hatch-size="small"] .w-status,
+      html[data-hatch-size="watch"] .w-status,
+      html[data-hatch-size="watch_round"] .w-status { display: none; }
+      html[data-hatch-size="small"] .w-md,
+      html[data-hatch-size="watch"] .w-md,
+      html[data-hatch-size="watch_round"] .w-md { display: none; }
+      html[data-hatch-size="small"] .w-md-short,
+      html[data-hatch-size="watch"] .w-md-short,
+      html[data-hatch-size="watch_round"] .w-md-short { display: inline; }
+      html[data-hatch-size="small"] .widget,
+      html[data-hatch-size="watch"] .widget { padding: 12px 13px 13px; }
+      html[data-hatch-size="small"] .w-head,
+      html[data-hatch-size="watch"] .w-head,
+      html[data-hatch-size="watch_round"] .w-head { gap: 5px; }
+      html[data-hatch-size="small"] .w-date,
+      html[data-hatch-size="watch"] .w-date,
+      html[data-hatch-size="watch_round"] .w-date { font-size: 12px; letter-spacing: -0.01em; }
+      html[data-hatch-size="small"] .w-frog,
+      html[data-hatch-size="watch"] .w-frog { width: 21px; height: 21px; }
+      html[data-hatch-size="small"] .w-list,
+      html[data-hatch-size="watch"] .w-list,
+      html[data-hatch-size="watch_round"] .w-list { gap: 6px; margin-top: 8px; }
+      html[data-hatch-size="small"] .w-row,
+      html[data-hatch-size="watch"] .w-row,
+      html[data-hatch-size="watch_round"] .w-row {
+        flex-wrap: wrap; column-gap: 6px; row-gap: 0; align-content: center;
+        border-radius: 13px; padding: 4px 9px;
+      }
+      html[data-hatch-size="small"] .w-row::before,
+      html[data-hatch-size="watch"] .w-row::before,
+      html[data-hatch-size="watch_round"] .w-row::before { order: 0; width: 8px; height: 8px; }
+      html[data-hatch-size="small"] .w-name,
+      html[data-hatch-size="watch"] .w-name,
+      html[data-hatch-size="watch_round"] .w-name { order: 1; flex: 1 1 60%; font-size: 13px; line-height: 16px; }
+      html[data-hatch-size="small"] .w-time,
+      html[data-hatch-size="watch"] .w-time,
+      html[data-hatch-size="watch_round"] .w-time { order: 2; font-size: 11px; line-height: 14px; padding-left: 14px; }
+      html[data-hatch-size="small"] .w-room,
+      html[data-hatch-size="watch"] .w-room,
+      html[data-hatch-size="watch_round"] .w-room { order: 3; margin-left: auto; font-size: 11px; padding: 1px 6px; }
+      html[data-hatch-size="watch_round"] .widget { padding: 28px 26px; }
+      html[data-hatch-size="watch_round"] .w-dow { display: none; }
+      html[data-hatch-size="watch_round"] .w-frog { display: none; }
+      html[data-hatch-size="watch_round"] .w-empty-frog { width: 40px; height: 40px; }
+
+      /* dense days (4 courses): one tight line each — start time, name, room */
+      .widget.w-dense .w-list { gap: 5px; }
+      .widget.w-dense .w-row { padding: 3px 9px; border-radius: 12px; }
+      html[data-hatch-size="small"] .widget.w-dense .w-list,
+      html[data-hatch-size="watch"] .widget.w-dense .w-list,
+      html[data-hatch-size="watch_round"] .widget.w-dense .w-list { gap: 5px; margin-top: 7px; }
+      html[data-hatch-size="small"] .widget.w-dense .w-row,
+      html[data-hatch-size="watch"] .widget.w-dense .w-row,
+      html[data-hatch-size="watch_round"] .widget.w-dense .w-row { flex-wrap: nowrap; padding: 2px 8px; }
+      html[data-hatch-size="small"] .widget.w-dense .w-time,
+      html[data-hatch-size="watch"] .widget.w-dense .w-time,
+      html[data-hatch-size="watch_round"] .widget.w-dense .w-time {
+        order: 1; flex-basis: auto; padding-left: 0; font-size: 11px; line-height: 14px;
+      }
+      html[data-hatch-size="small"] .widget.w-dense .w-period,
+      html[data-hatch-size="small"] .widget.w-dense .w-time-rest,
+      html[data-hatch-size="watch"] .widget.w-dense .w-period,
+      html[data-hatch-size="watch"] .widget.w-dense .w-time-rest,
+      html[data-hatch-size="watch_round"] .widget.w-dense .w-period,
+      html[data-hatch-size="watch_round"] .widget.w-dense .w-time-rest { display: none; }
+      html[data-hatch-size="small"] .widget.w-dense .w-name,
+      html[data-hatch-size="watch"] .widget.w-dense .w-name,
+      html[data-hatch-size="watch_round"] .widget.w-dense .w-name { order: 2; flex: 1 1 auto; font-size: 12px; line-height: 15px; }
+      html[data-hatch-size="small"] .widget.w-dense .w-room,
+      html[data-hatch-size="watch"] .widget.w-dense .w-room,
+      html[data-hatch-size="watch_round"] .widget.w-dense .w-room { order: 3; margin-left: 0; font-size: 11px; }
+
+      /* large: roomier cards, natural height */
+      html[data-hatch-size="large"] .widget { padding: 18px 20px; }
+      html[data-hatch-size="large"] .w-date { font-size: 15px; line-height: 20px; }
+      html[data-hatch-size="large"] .w-frog { width: 40px; height: 40px; }
+      html[data-hatch-size="large"] .w-list { gap: 10px; margin-top: 12px; flex: none; }
+      html[data-hatch-size="large"] .w-row { flex: none; padding: 11px 14px; border-radius: 16px; }
+      html[data-hatch-size="large"] .w-name { font-size: 15px; line-height: 19px; }
+      html[data-hatch-size="large"] .w-empty-frog { width: 76px; height: 76px; }
+    </style>
+  </head>
+  <body>
+    <section class="widget" id="widget" aria-label="今日课程小组件"></section>
+    <main class="wrap">
+      <header class="head">
+        <span class="frog head-frog" aria-hidden="true"><svg viewBox="0 0 100 100"><ellipse cx="27" cy="91" rx="11" ry="5.5" fill="#f6c445"/><ellipse cx="73" cy="91" rx="11" ry="5.5" fill="#f6c445"/><path d="M50 22 Q50 13 53 8" fill="none" stroke="#4e9a45" stroke-width="3" stroke-linecap="round"/><ellipse cx="41" cy="9" rx="9" ry="5" fill="#6fbf5e" transform="rotate(-28 41 9)"/><ellipse cx="62" cy="7" rx="9" ry="5" fill="#4e9a45" transform="rotate(24 62 7)"/><circle cx="32" cy="35" r="13.5" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/><circle cx="68" cy="35" r="13.5" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/><ellipse cx="50" cy="63" rx="38" ry="31" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/><ellipse cx="50" cy="75" rx="20" ry="14.5" fill="#fff3c4"/><circle cx="32" cy="35" r="8.5" fill="#fff"/><circle cx="68" cy="35" r="8.5" fill="#fff"/><circle cx="32" cy="36" r="4.2" fill="#33302a"/><circle cx="68" cy="36" r="4.2" fill="#33302a"/><circle cx="33.6" cy="34.2" r="1.5" fill="#fff"/><circle cx="69.6" cy="34.2" r="1.5" fill="#fff"/><ellipse cx="23" cy="63" rx="7" ry="4.5" fill="#ff9e9e" opacity="0.8"/><ellipse cx="77" cy="63" rx="7" ry="4.5" fill="#ff9e9e" opacity="0.8"/><path d="M41 60 Q50 68 59 60" fill="none" stroke="#8a5a12" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+        <div>
+          <p class="school">鲁迅美术学院 · 建筑艺术设计学院</p>
+          <h1>城规 26-1 <span class="hl">课表</span></h1>
+          <p class="term">2026–2027 学年第一学期 · <b id="termNow"></b></p>
+        </div>
+      </header>
+
+      <section class="today" aria-label="今日课程">
+        <div class="today-top">
+          <span class="today-date" id="todayDate"></span>
+          <span class="today-status" id="todayStatus"></span>
+          <span class="frog today-frog" aria-hidden="true"><svg viewBox="0 0 100 100"><ellipse cx="27" cy="91" rx="11" ry="5.5" fill="#f6c445"/><ellipse cx="73" cy="91" rx="11" ry="5.5" fill="#f6c445"/><path d="M50 22 Q50 13 53 8" fill="none" stroke="#4e9a45" stroke-width="3" stroke-linecap="round"/><ellipse cx="41" cy="9" rx="9" ry="5" fill="#6fbf5e" transform="rotate(-28 41 9)"/><ellipse cx="62" cy="7" rx="9" ry="5" fill="#4e9a45" transform="rotate(24 62 7)"/><circle cx="32" cy="35" r="13.5" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/><circle cx="68" cy="35" r="13.5" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/><ellipse cx="50" cy="63" rx="38" ry="31" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/><ellipse cx="50" cy="75" rx="20" ry="14.5" fill="#fff3c4"/><circle cx="32" cy="35" r="8.5" fill="#fff"/><circle cx="68" cy="35" r="8.5" fill="#fff"/><circle cx="32" cy="36" r="4.2" fill="#33302a"/><circle cx="68" cy="36" r="4.2" fill="#33302a"/><circle cx="33.6" cy="34.2" r="1.5" fill="#fff"/><circle cx="69.6" cy="34.2" r="1.5" fill="#fff"/><ellipse cx="23" cy="63" rx="7" ry="4.5" fill="#ff9e9e" opacity="0.8"/><ellipse cx="77" cy="63" rx="7" ry="4.5" fill="#ff9e9e" opacity="0.8"/><path d="M41 60 Q50 68 59 60" fill="none" stroke="#8a5a12" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+        </div>
+        <div id="todayBody"></div>
+      </section>
+
+      <div class="controls">
+        <button class="nav-btn" id="prevWeek" aria-label="上一周">‹</button>
+        <select class="week-select" id="weekSelect" aria-label="选择周次"></select>
+        <button class="nav-btn" id="nextWeek" aria-label="下一周">›</button>
+        <button class="back-btn" id="backBtn">回到本周</button>
+        <div class="progress">
+          <span id="progressLabel"></span>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <span>共 20 周</span>
+        </div>
+      </div>
+
+      <section class="grid-card" aria-label="周课表">
+        <div class="grid" id="grid"></div>
+        <p class="grid-hint">点任意课程看老师与教室 · 左右滑动可切换周次</p>
+      </section>
+
+      <h2>本学期课程一览</h2>
+      <p class="section-sub">专业课按进程拆成三门具体课程；点任意一门看详情。</p>
+      <div class="list" id="courseList"></div>
+
+      <footer>
+        数据来自学院课表与城规专业课程进程表（2026–2027 学年第一学期）。标注「资料未注明」的教师、教室，源文件里没有写，确认后可以补上。
+      </footer>
+    </main>
+
+    <div class="overlay" id="overlay">
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="grab"></div>
+        <div class="sheet-head">
+          <h3 class="sheet-title" id="sheetTitle"></h3>
+          <button class="close-btn" id="closeBtn" aria-label="关闭">✕</button>
+        </div>
+        <span class="sheet-tag" id="sheetTag"></span>
+        <dl class="facts" id="sheetFacts"></dl>
+        <p class="sheet-note" id="sheetNote" hidden></p>
+      </div>
+    </div>
+
+    <script>
+      // ---------- 基本数据（来自学院课表与进程表） ----------
+      var TERM_START = new Date(2026, 7, 31); // 第1周周一 2026-08-31
+      var TOTAL_WEEKS = 20;
+      var PERIODS = [
+        { n: 1, start: "8:00", end: "8:45" },
+        { n: 2, start: "8:55", end: "9:40" },
+        { n: 3, start: "10:00", end: "10:45" },
+        { n: 4, start: "10:55", end: "11:40" },
+        { n: 5, start: "13:30", end: "14:15" },
+        { n: 6, start: "14:20", end: "15:05" },
+        { n: 7, start: "15:25", end: "16:10" },
+        { n: 8, start: "16:15", end: "17:00" }
+      ];
+      var DAY_NAMES = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+
+      // 专业课按周拆成的具体课程
+      function proPhase(week) {
+        if (week <= 6) return {
+          name: "专业课", weekStart: 1, weekEnd: 6, teachers: [], credits: "",
+          note: "第 1–6 周专业课的具体课程名称，进程表里未注明。"
+        };
+        if (week <= 10) return {
+          name: "设计思维与设计平面构成", weekStart: 7, weekEnd: 10,
+          teachers: ["胡书灵（教授）", "柴亚晶（讲师）", "马克辛（教授）"],
+          credits: "4 周 · 50 学时 · 2.5 学分", note: ""
+        };
+        if (week <= 15) return {
+          name: "空间形态构成", weekStart: 11, weekEnd: 15,
+          teachers: ["金常江（副教授）", "王蓉（副教授）", "朱佳慧（讲师）"],
+          credits: "5 周 · 60 学时 · 3 学分", note: ""
+        };
+        return {
+          name: "数字虚拟空间设计与表现", weekStart: 16, weekEnd: 20,
+          teachers: ["杨满丰（副教授）", "赵时珊（副教授）", "刘旭（副教授）"],
+          credits: "5 周 · 60 学时 · 3 学分", note: ""
+        };
+      }
+      var PRO_SLOTS = [
+        { day: 1, start: 3, end: 4 },
+        { day: 3, start: 1, end: 4 },
+        { day: 4, start: 1, end: 2 },
+        { day: 5, start: 1, end: 4 }
+      ];
+      var PRO_ROOM = "崇艺楼 A 座 104";
+      var PRO_NOTE = "专业课上大课在崇艺楼 A 座 104，辅导教室 A401、A402、A403、A404、A405。专业课时段为第 1–20 周。";
+
+      // 固定课程（day: 1=周一 … 5=周五）
+      var FIXED = [
+        { id: "persp-am", cat: "persp", tag: "专业基础课", name: "专业透视", day: 2, start: 1, end: 4,
+          weekStart: 15, weekEnd: 18, room: "崇艺楼 A 座 104", teachers: [], note: "周二全天：上午第 1–4 节、下午第 5–8 节。" },
+        { id: "persp-pm", cat: "persp", tag: "专业基础课", name: "专业透视", day: 2, start: 5, end: 8,
+          weekStart: 15, weekEnd: 18, room: "崇艺楼 A 座 104", teachers: [], note: "周二全天：上午第 1–4 节、下午第 5–8 节。" },
+        { id: "hist", cat: "hist", tag: "理论课", name: "中外设计史", day: 2, start: 5, end: 8,
+          weekStart: 7, weekEnd: 14, room: "崇艺楼 H 座 105", teachers: [], note: "" },
+        { id: "eng-mon", cat: "eng", tag: "公共课", name: "英语（大学外语一）", short: "英语", day: 1, start: 5, end: 6,
+          weekStart: 5, weekEnd: 15, room: "艺美楼 102", teachers: [], note: "城规 1、2 班合班。" },
+        { id: "eng-thu", cat: "eng", tag: "公共课", name: "英语（大学外语一）", short: "英语", day: 4, start: 5, end: 6,
+          weekStart: 5, weekEnd: 15, room: "艺美楼 102", teachers: [], note: "城规 1、2 班合班。" },
+        { id: "ideo-mon", cat: "ideo", tag: "公共课", name: "思修（思想道德与法治）", short: "思修", day: 1, start: 7, end: 8,
+          weekStart: 7, weekEnd: 18, room: "艺美楼 106", teachers: [], note: "城规 1、2 班合班。" },
+        { id: "ideo-thu", cat: "ideo", tag: "公共课", name: "思修（思想道德与法治）", short: "思修", day: 4, start: 7, end: 8,
+          weekStart: 7, weekEnd: 18, room: "艺美楼 106", teachers: [], note: "城规 1、2 班合班。" },
+        { id: "situ-mon", cat: "ideo", tag: "公共课", name: "形势", day: 1, start: 7, end: 8,
+          weekStart: 19, weekEnd: 20, room: "艺美楼 106", teachers: [], note: "思修结课后接续，城规 1、2 班合班。" },
+        { id: "situ-thu", cat: "ideo", tag: "公共课", name: "形势", day: 4, start: 7, end: 8,
+          weekStart: 19, weekEnd: 20, room: "艺美楼 106", teachers: [], note: "思修结课后接续，城规 1、2 班合班。" },
+        { id: "sport", cat: "sport", tag: "体育选课", name: "体育（羽毛球）", day: 4, start: 3, end: 4,
+          weekStart: 5, weekEnd: 18, room: "", teachers: [], note: "体育选的是羽毛球，记得带球拍。" }
+      ];
+
+      // 课程一览（每门一条）
+      var CATALOG = [
+        { cat: "pro", tag: "专业课", name: "设计思维与设计平面构成", weekStart: 7, weekEnd: 10,
+          teachers: ["胡书灵（教授）", "柴亚晶（讲师）", "马克辛（教授）"], room: PRO_ROOM,
+          schedule: "周一 3–4 节 · 周三 1–4 节 · 周四 1–2 节 · 周五 1–4 节",
+          credits: "4 周 · 50 学时 · 2.5 学分", note: PRO_NOTE },
+        { cat: "pro", tag: "专业课", name: "空间形态构成", weekStart: 11, weekEnd: 15,
+          teachers: ["金常江（副教授）", "王蓉（副教授）", "朱佳慧（讲师）"], room: PRO_ROOM,
+          schedule: "周一 3–4 节 · 周三 1–4 节 · 周四 1–2 节 · 周五 1–4 节",
+          credits: "5 周 · 60 学时 · 3 学分", note: PRO_NOTE },
+        { cat: "pro", tag: "专业课", name: "数字虚拟空间设计与表现", weekStart: 16, weekEnd: 20,
+          teachers: ["杨满丰（副教授）", "赵时珊（副教授）", "刘旭（副教授）"], room: PRO_ROOM,
+          schedule: "周一 3–4 节 · 周三 1–4 节 · 周四 1–2 节 · 周五 1–4 节",
+          credits: "5 周 · 60 学时 · 3 学分", note: PRO_NOTE },
+        { cat: "persp", tag: "专业基础课", name: "专业透视", weekStart: 15, weekEnd: 18,
+          teachers: [], room: "崇艺楼 A 座 104", schedule: "周二 1–4 节 + 5–8 节（全天）", credits: "", note: "" },
+        { cat: "hist", tag: "理论课", name: "中外设计史", weekStart: 7, weekEnd: 14,
+          teachers: [], room: "崇艺楼 H 座 105", schedule: "周二 5–8 节", credits: "", note: "" },
+        { cat: "eng", tag: "公共课", name: "英语（大学外语一）", weekStart: 5, weekEnd: 15,
+          teachers: [], room: "艺美楼 102", schedule: "周一、周四 5–6 节", credits: "", note: "城规 1、2 班合班。" },
+        { cat: "ideo", tag: "公共课", name: "思修（思想道德与法治）", weekStart: 7, weekEnd: 18,
+          teachers: [], room: "艺美楼 106", schedule: "周一、周四 7–8 节", credits: "", note: "城规 1、2 班合班。" },
+        { cat: "ideo", tag: "公共课", name: "形势", weekStart: 19, weekEnd: 20,
+          teachers: [], room: "艺美楼 106", schedule: "周一、周四 7–8 节", credits: "", note: "思修结课后接续，城规 1、2 班合班。" },
+        { cat: "sport", tag: "体育选课", name: "体育（羽毛球）", weekStart: 5, weekEnd: 18,
+          teachers: [], room: "", schedule: "周四 3–4 节", credits: "", note: "体育选的是羽毛球，记得带球拍。" }
+      ];
+
+      // ---------- 日期与周次 ----------
+      function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+      function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+      function weekMonday(w) { return addDays(TERM_START, (w - 1) * 7); }
+      function currentWeekOf(now) {
+        var diff = Math.floor((startOfDay(now) - TERM_START) / 86400000);
+        var w = Math.floor(diff / 7) + 1;
+        return w;
+      }
+      function fmtMD(d) { return (d.getMonth() + 1) + "/" + d.getDate(); }
+      function fmtCN(d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+      function toMin(t) { var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
+      function periodRange(start, end) {
+        return PERIODS[start - 1].start + "–" + PERIODS[end - 1].end;
+      }
+
+      var now = new Date();
+      var curWeekRaw = currentWeekOf(now);
+      var inTerm = curWeekRaw >= 1 && curWeekRaw <= TOTAL_WEEKS;
+      var curWeek = Math.min(Math.max(curWeekRaw, 1), TOTAL_WEEKS);
+      var viewWeek = curWeek;
+      var todayDow = (now.getDay() + 6) % 7 + 1; // 1=周一 … 7=周日
+
+      // 某周某天的全部课程（统一成展示对象）
+      function coursesOf(week, day) {
+        var out = [];
+        var phase = proPhase(week);
+        PRO_SLOTS.forEach(function (s) {
+          if (s.day !== day) return;
+          out.push({
+            cat: "pro", tag: "专业课", name: phase.name, short: phase.name,
+            day: s.day, start: s.start, end: s.end,
+            weekStart: phase.weekStart, weekEnd: phase.weekEnd,
+            room: PRO_ROOM, teachers: phase.teachers, credits: phase.credits,
+            note: (phase.note ? phase.note + " " : "") + PRO_NOTE
+          });
+        });
+        FIXED.forEach(function (c) {
+          if (c.day === day && week >= c.weekStart && week <= c.weekEnd) out.push(c);
+        });
+        out.sort(function (a, b) { return a.start - b.start; });
+        return out;
+      }
+      function teacherText(teachers) {
+        return teachers && teachers.length ? teachers.join("、") : "";
+      }
+      function teacherShort(teachers) {
+        if (!teachers || !teachers.length) return "";
+        var names = teachers.map(function (t) { return t.replace(/（.*?）/, ""); });
+        return names.join("·");
+      }
+
+      // ---------- 今日面板 ----------
+      function renderToday() {
+        var n = new Date();
+        var dow = (n.getDay() + 6) % 7 + 1;
+        var wk = currentWeekOf(n);
+        document.getElementById("todayDate").textContent =
+          "今天 · " + DAY_NAMES[dow - 1] + " " + fmtCN(n);
+        var statusEl = document.getElementById("todayStatus");
+        var body = document.getElementById("todayBody");
+        document.getElementById("termNow").textContent =
+          wk < 1 ? "学期尚未开始" : wk > TOTAL_WEEKS ? "本学期已结束" : "现在是第 " + wk + " 周";
+
+        if (wk < 1) {
+          statusEl.textContent = "未开学";
+          body.innerHTML = '<p class="today-empty">第 1 周从 ' + fmtCN(TERM_START) + "（周一）开始。</p>";
+          return;
+        }
+        if (wk > TOTAL_WEEKS) {
+          statusEl.textContent = "已结课";
+          body.innerHTML = '<p class="today-empty">20 周课程已经全部结束。</p>';
+          return;
+        }
+        if (dow >= 6) {
+          statusEl.textContent = "第 " + wk + " 周 · 无课";
+          var mon = coursesOf(Math.min(wk + 1, TOTAL_WEEKS), 1);
+          var first = mon.length ? "下周一第一节是 " + (mon[0].short || mon[0].name) +
+            "（" + periodRange(mon[0].start, mon[0].end) + "）。" : "";
+          body.innerHTML = '<p class="today-empty">周末没课，好好休息。' + first + "</p>";
+          return;
+        }
+        var list = coursesOf(wk, dow);
+        var mins = n.getHours() * 60 + n.getMinutes();
+        var status = "今日无课";
+        if (list.length) {
+          var cur = null, next = null;
+          list.forEach(function (c) {
+            var s = toMin(PERIODS[c.start - 1].start), e = toMin(PERIODS[c.end - 1].end);
+            if (mins >= s && mins < e) cur = c;
+            if (mins < s && !next) next = c;
+          });
+          if (cur) status = "正在上课 · " + PERIODS[cur.end - 1].end + " 下课";
+          else if (next) status = "下一节 " + PERIODS[next.start - 1].start + " 开始";
+          else status = "今日课程已结束";
+        }
+        statusEl.textContent = "第 " + wk + " 周 · " + status;
+        if (!list.length) {
+          body.innerHTML = '<p class="today-empty">今天没课。</p>';
+          return;
+        }
+        var nextIdx = -1, doneCount = 0;
+        list.forEach(function (c, i) {
+          var s = toMin(PERIODS[c.start - 1].start), e = toMin(PERIODS[c.end - 1].end);
+          if (mins >= e) doneCount++;
+          if (mins < s && nextIdx < 0) nextIdx = i;
+        });
+        var html = '<ul class="today-list">';
+        list.forEach(function (c, i) {
+          var s = toMin(PERIODS[c.start - 1].start), e = toMin(PERIODS[c.end - 1].end);
+          var isNow = mins >= s && mins < e;
+          var isDone = mins >= e;
+          var meta = [c.room || "教室资料未注明", teacherShort(c.teachers)].filter(Boolean).join(" · ");
+          var badge = isNow ? '<span class="t-badge">上课中</span>'
+            : i === nextIdx ? '<span class="t-badge next">下一节</span>' : "";
+          html += '<li data-cat="' + c.cat + '" class="' +
+            (isNow ? "is-now" : isDone ? "is-done" : "") + '">' +
+            '<span class="t-time">' + periodRange(c.start, c.end) + "</span>" +
+            '<span class="t-name">' + c.name + "</span>" + badge +
+            '<span class="t-meta">' + meta + "</span></li>";
+        });
+        html += "</ul>";
+        var dayStart = toMin(PERIODS[list[0].start - 1].start);
+        var dayEnd = toMin(PERIODS[list[list.length - 1].end - 1].end);
+        var pct = Math.round(Math.min(100, Math.max(0,
+          (mins - dayStart) / (dayEnd - dayStart) * 100)));
+        html += '<div class="today-progress">' +
+          '<div class="today-progress-label"><span>今日进度 · 已上完 ' +
+          doneCount + " / " + list.length + ' 节</span><span>' + pct + "%</span></div>" +
+          '<div class="today-progress-bar"><div class="today-progress-fill" style="width:' +
+          pct + '%"></div></div></div>';
+        body.innerHTML = html;
+      }
+
+      // ---------- 周课表网格 ----------
+      var grid = document.getElementById("grid");
+      function gridRow(period) { return period <= 4 ? period + 1 : period + 2; }
+
+      function renderGrid() {
+        var monday = weekMonday(viewWeek);
+        var html = "";
+        html += '<div class="corner"></div>';
+        for (var d = 1; d <= 5; d++) {
+          var date = addDays(monday, d - 1);
+          var isToday = inTerm && viewWeek === curWeek && d === todayDow;
+          html += '<div class="day-head' + (isToday ? " is-today" : "") + '">' +
+            '<div class="d-name">' + DAY_NAMES[d - 1] + "</div>" +
+            '<div class="d-date">' + (isToday ? "今天 " : "") + fmtMD(date) + "</div></div>";
+        }
+        // 背景格 + 节次栏
+        PERIODS.forEach(function (p) {
+          html += '<div class="gutter" data-period="' + p.n + '" style="grid-column:1;grid-row:' + gridRow(p.n) + '">' +
+            '<span class="g-num">' + p.n + '</span><span class="g-time">' + p.start + "</span></div>";
+          for (var dd = 1; dd <= 5; dd++) {
+            var t = inTerm && viewWeek === curWeek && dd === todayDow;
+            html += '<div class="cell' + (t ? " is-today" : "") + '" style="grid-column:' + (dd + 1) +
+              ";grid-row:" + gridRow(p.n) + '"></div>';
+          }
+        });
+        html += '<div class="lunch" style="grid-row:6">午休 11:40–13:30</div>';
+
+        // 课程块
+        var blocks = [];
+        for (var day = 1; day <= 5; day++) {
+          coursesOf(viewWeek, day).forEach(function (c) { blocks.push(c); });
+        }
+        blocks.forEach(function (c, i) {
+          var teacher = teacherShort(c.teachers);
+          html += '<button type="button" class="course" data-cat="' + c.cat + '" data-idx="' + i + '"' +
+            ' data-day="' + c.day + '" data-start-min="' + toMin(PERIODS[c.start - 1].start) +
+            '" data-end-min="' + toMin(PERIODS[c.end - 1].end) + '"' +
+            ' style="grid-column:' + (c.day + 1) + ";grid-row:" + gridRow(c.start) + " / " + (gridRow(c.end) + 1) + '"' +
+            ' aria-label="' + c.name + "，" + DAY_NAMES[c.day - 1] + "第" + c.start + "到" + c.end + '节，查看详情">' +
+            '<span class="c-name">' + (c.short || c.name) + "</span>" +
+            (c.room ? '<span class="c-room">' + c.room + "</span>" : '<span class="c-room">场地资料未注明</span>') +
+            (teacher ? '<span class="c-teacher">' + teacher + "</span>" : "") +
+            '<span class="c-time">' + periodRange(c.start, c.end) + "</span>" +
+            "</button>";
+        });
+        grid.innerHTML = html;
+        grid.querySelectorAll(".course").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openSlotDetail(blocks[+btn.getAttribute("data-idx")]);
+          });
+        });
+        updateNowMarks();
+      }
+
+      // 当前时间线 + 上课中标记
+      function updateNowMarks() {
+        var old = grid.querySelector(".now-line");
+        if (old) old.remove();
+        grid.querySelectorAll(".course").forEach(function (b) {
+          b.classList.remove("is-now");
+          var badge = b.querySelector(".now-badge");
+          if (badge) badge.remove();
+        });
+        if (!inTerm || viewWeek !== curWeek || todayDow > 5) return;
+        var n = new Date();
+        var mins = n.getHours() * 60 + n.getMinutes();
+        grid.querySelectorAll(".course").forEach(function (b) {
+          if (+b.getAttribute("data-day") === todayDow &&
+              mins >= +b.getAttribute("data-start-min") && mins < +b.getAttribute("data-end-min")) {
+            b.classList.add("is-now");
+            var badge = document.createElement("span");
+            badge.className = "now-badge";
+            badge.textContent = "上课中";
+            b.appendChild(badge);
+          }
+        });
+        var first = toMin(PERIODS[0].start), last = toMin(PERIODS[7].end);
+        if (mins < first || mins > last) return;
+        // 按节次栏位置插值
+        var segs = PERIODS.map(function (p) {
+          var el = grid.querySelector('.gutter[data-period="' + p.n + '"]');
+          return { s: toMin(p.start), e: toMin(p.end), top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight };
+        });
+        var y = null;
+        for (var i = 0; i < segs.length; i++) {
+          if (mins >= segs[i].s && mins <= segs[i].e) {
+            y = segs[i].top + (mins - segs[i].s) / (segs[i].e - segs[i].s) * (segs[i].bottom - segs[i].top);
+            break;
+          }
+          if (i + 1 < segs.length && mins > segs[i].e && mins < segs[i + 1].s) {
+            y = segs[i].bottom + (mins - segs[i].e) / (segs[i + 1].s - segs[i].e) * (segs[i + 1].top - segs[i].bottom);
+            break;
+          }
+        }
+        if (y === null) return;
+        var line = document.createElement("div");
+        line.className = "now-line";
+        line.style.top = y + "px";
+        var hh = n.getHours(), mm = ("0" + n.getMinutes()).slice(-2);
+        line.innerHTML = "<span>" + hh + ":" + mm + "</span>";
+        grid.appendChild(line);
+      }
+
+      // ---------- 周次切换 ----------
+      var select = document.getElementById("weekSelect");
+      for (var w = 1; w <= TOTAL_WEEKS; w++) {
+        var mon = weekMonday(w), fri = addDays(mon, 4);
+        var opt = document.createElement("option");
+        opt.value = w;
+        opt.textContent = "第" + w + "周 · " + fmtMD(mon) + "–" + fmtMD(fri) +
+          (inTerm && w === curWeek ? "（本周）" : "");
+        select.appendChild(opt);
+      }
+      function setWeek(w) {
+        viewWeek = Math.min(Math.max(w, 1), TOTAL_WEEKS);
+        select.value = viewWeek;
+        document.getElementById("prevWeek").disabled = viewWeek <= 1;
+        document.getElementById("nextWeek").disabled = viewWeek >= TOTAL_WEEKS;
+        document.getElementById("backBtn").hidden = !inTerm || viewWeek === curWeek;
+        document.getElementById("progressLabel").textContent = "第 " + viewWeek + " 周";
+        document.getElementById("progressFill").style.width = (viewWeek / TOTAL_WEEKS * 100) + "%";
+        renderGrid();
+      }
+      document.getElementById("prevWeek").addEventListener("click", function () { setWeek(viewWeek - 1); });
+      document.getElementById("nextWeek").addEventListener("click", function () { setWeek(viewWeek + 1); });
+      document.getElementById("backBtn").addEventListener("click", function () { setWeek(curWeek); });
+      select.addEventListener("change", function () { setWeek(+select.value); });
+
+      // 左右滑动切换周次
+      var touchX = null, touchY = null;
+      grid.addEventListener("touchstart", function (e) {
+        touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+      }, { passive: true });
+      grid.addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        var dy = e.changedTouches[0].clientY - touchY;
+        touchX = null;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          setWeek(viewWeek + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      // ---------- 课程一览 ----------
+      function statusOf(c) {
+        if (!inTerm) return curWeekRaw < 1 ? "未开始" : "已结课";
+        if (curWeek < c.weekStart) return "未开始";
+        if (curWeek > c.weekEnd) return "已结课";
+        return "进行中";
+      }
+      function renderList() {
+        var list = document.getElementById("courseList");
+        list.innerHTML = CATALOG.map(function (c, i) {
+          var st = statusOf(c);
+          var teacher = teacherText(c.teachers);
+          return '<button type="button" class="row" data-cat="' + c.cat + '" data-idx="' + i + '">' +
+            '<span class="dot"></span><span class="row-main">' +
+            '<span class="row-title"><span class="row-name">' + c.name + "</span>" +
+            '<span class="chip' + (st === "已结课" ? " done" : "") + '">' + st + "</span></span>" +
+            '<span class="row-meta">第 ' + c.weekStart + "–" + c.weekEnd + " 周 · " + c.schedule + "<br>" +
+            (teacher ? "教师：" + teacher : '<span class="unknown">教师：资料未注明</span>') + " · " +
+            (c.room ? c.room : '<span class="unknown">教室：资料未注明</span>') +
+            "</span></span></button>";
+        }).join("");
+        list.querySelectorAll(".row").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openCatalogDetail(CATALOG[+btn.getAttribute("data-idx")]);
+          });
+        });
+      }
+
+      // ---------- 详情弹层 ----------
+      var overlay = document.getElementById("overlay");
+      var sheet = document.getElementById("sheet");
+      function fact(label, valueHtml) {
+        return "<div class=\"fact\"><dt>" + label + "</dt><dd>" + valueHtml + "</dd></div>";
+      }
+      function unknown(v) { return v ? v : '<span class="unknown">资料未注明</span>'; }
+      function showSheet(cat, title, tag, factsHtml, note) {
+        sheet.setAttribute("data-cat", cat);
+        document.getElementById("sheetTitle").textContent = title;
+        document.getElementById("sheetTag").textContent = tag;
+        document.getElementById("sheetFacts").innerHTML = factsHtml;
+        var noteEl = document.getElementById("sheetNote");
+        noteEl.hidden = !note;
+        noteEl.textContent = note || "";
+        overlay.classList.add("open");
+        document.getElementById("closeBtn").focus();
+      }
+      function weekFact(c) {
+        var base = "第 " + c.weekStart + "–" + c.weekEnd + " 周";
+        if (inTerm && curWeek >= c.weekStart && curWeek <= c.weekEnd) {
+          base += "（本周是这门课的第 " + (curWeek - c.weekStart + 1) + " / " +
+            (c.weekEnd - c.weekStart + 1) + " 周）";
+        } else if (inTerm && curWeek > c.weekEnd) base += "（已结课）";
+        else if (inTerm && curWeek < c.weekStart) base += "（尚未开始）";
+        return base;
+      }
+      function openSlotDetail(c) {
+        var facts =
+          fact("时间", DAY_NAMES[c.day - 1] + " 第 " + c.start + "–" + c.end + " 节 · " + periodRange(c.start, c.end)) +
+          fact("周次", weekFact(c)) +
+          fact("教师", unknown(teacherText(c.teachers))) +
+          fact("教室", unknown(c.room)) +
+          (c.credits ? fact("学时学分", c.credits) : "");
+        showSheet(c.cat, c.name, c.tag + " · 第 " + viewWeek + " 周", facts, c.note);
+      }
+      function openCatalogDetail(c) {
+        var facts =
+          fact("上课时间", c.schedule) +
+          fact("周次", weekFact(c)) +
+          fact("教师", unknown(teacherText(c.teachers))) +
+          fact("教室", unknown(c.room)) +
+          (c.credits ? fact("学时学分", c.credits) : "");
+        showSheet(c.cat, c.name, c.tag + " · " + statusOf(c), facts, c.note);
+      }
+      function closeSheet() { overlay.classList.remove("open"); }
+      document.getElementById("closeBtn").addEventListener("click", closeSheet);
+      overlay.addEventListener("click", function (e) { if (e.target === overlay) closeSheet(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeSheet();
+      });
+
+      // ---------- 主屏幕小组件 ----------
+      function shortRoom(room) {
+        if (!room) return "场地未注明";
+        return room.replace("崇艺楼 ", "崇艺").replace("艺美楼 ", "艺美").replace(" 座 ", "");
+      }
+      function widgetName(c) {
+        var name = c.short || c.name;
+        if (name === "数字虚拟空间设计与表现") return "数字虚拟空间";
+        if (name === "设计思维与设计平面构成") return "设计思维构成";
+        return name;
+      }
+      function nextClassDay(from) {
+        for (var i = 1; i <= 10; i++) {
+          var d = addDays(startOfDay(from), i);
+          var wk = currentWeekOf(d);
+          if (wk < 1 || wk > TOTAL_WEEKS) continue;
+          var dow = (d.getDay() + 6) % 7 + 1;
+          if (dow >= 6) continue;
+          var list = coursesOf(wk, dow);
+          if (list.length) return { date: d, dow: dow, week: wk, list: list, offset: i };
+        }
+        return null;
+      }
+      var FROG_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<ellipse cx="27" cy="91" rx="11" ry="5.5" fill="#f6c445"/><ellipse cx="73" cy="91" rx="11" ry="5.5" fill="#f6c445"/>' +
+        '<path d="M50 22 Q50 13 53 8" fill="none" stroke="#4e9a45" stroke-width="3" stroke-linecap="round"/>' +
+        '<ellipse cx="41" cy="9" rx="9" ry="5" fill="#6fbf5e" transform="rotate(-28 41 9)"/>' +
+        '<ellipse cx="62" cy="7" rx="9" ry="5" fill="#4e9a45" transform="rotate(24 62 7)"/>' +
+        '<circle cx="32" cy="35" r="13.5" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/>' +
+        '<circle cx="68" cy="35" r="13.5" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/>' +
+        '<ellipse cx="50" cy="63" rx="38" ry="31" fill="#ffd23f" stroke="#e8a317" stroke-width="2.5"/>' +
+        '<ellipse cx="50" cy="75" rx="20" ry="14.5" fill="#fff3c4"/>' +
+        '<circle cx="32" cy="35" r="8.5" fill="#fff"/><circle cx="68" cy="35" r="8.5" fill="#fff"/>' +
+        '<circle cx="32" cy="36" r="4.2" fill="#33302a"/><circle cx="68" cy="36" r="4.2" fill="#33302a"/>' +
+        '<circle cx="33.6" cy="34.2" r="1.5" fill="#fff"/><circle cx="69.6" cy="34.2" r="1.5" fill="#fff"/>' +
+        '<ellipse cx="23" cy="63" rx="7" ry="4.5" fill="#ff9e9e" opacity="0.8"/>' +
+        '<ellipse cx="77" cy="63" rx="7" ry="4.5" fill="#ff9e9e" opacity="0.8"/>' +
+        '<path d="M41 60 Q50 68 59 60" fill="none" stroke="#8a5a12" stroke-width="2.8" stroke-linecap="round"/></svg>';
+      function renderWidget() {
+        var el = document.getElementById("widget");
+        if (!el) return;
+        var n = new Date();
+        var dow = (n.getDay() + 6) % 7 + 1;
+        var wk = currentWeekOf(n);
+        var inWk = wk >= 1 && wk <= TOTAL_WEEKS;
+        var list = inWk && dow <= 5 ? coursesOf(wk, dow) : [];
+        var mins = n.getHours() * 60 + n.getMinutes();
+        var cur = null, next = null;
+        list.forEach(function (c) {
+          var s = toMin(PERIODS[c.start - 1].start), e = toMin(PERIODS[c.end - 1].end);
+          if (mins >= s && mins < e) cur = c;
+          if (mins < s && !next) next = c;
+        });
+        var weekLabel = wk < 1 ? "未开学" : wk > TOTAL_WEEKS ? "已结课" : "第" + wk + "周";
+        var status, statusNow = false;
+        if (!list.length) status = "今天没课";
+        else if (cur) { status = "上课中 · " + PERIODS[cur.end - 1].end + "下课"; statusNow = true; }
+        else if (next) status = "下一节 " + PERIODS[next.start - 1].start;
+        else status = "今日已结束";
+
+        var html = '<div class="w-head"><span class="w-date"><span class="w-md">' + fmtCN(n) +
+          '</span><span class="w-md-short">' + fmtMD(n) + '</span> <span class="w-dow">' + DAY_NAMES[dow - 1] +
+          '</span> <span class="w-week">· ' + weekLabel + '</span></span>' +
+          '<span class="w-status' + (statusNow ? " is-now" : "") + '">' + status + "</span>" +
+          '<span class="frog w-frog" aria-hidden="true">' + FROG_SVG + "</span></div>";
+
+        if (!list.length) {
+          var nd = nextClassDay(n);
+          html += '<div class="w-empty"><span class="frog w-empty-frog" aria-hidden="true">' +
+            FROG_SVG + '</span><div class="w-empty-title">今天没课</div>' +
+            '<div class="w-empty-sub">' + (nd
+              ? "下次：" + (nd.offset === 1 ? "明天" : DAY_NAMES[nd.dow - 1]) + " " +
+                PERIODS[nd.list[0].start - 1].start + " " + widgetName(nd.list[0]) +
+                " · " + shortRoom(nd.list[0].room)
+              : wk > TOTAL_WEEKS ? "本学期课程已全部结束。" : "第1周从" + fmtCN(TERM_START) + "开始。") +
+            "</div></div>";
+        } else {
+          html += '<ul class="w-list">';
+          list.forEach(function (c) {
+            var s = toMin(PERIODS[c.start - 1].start), e = toMin(PERIODS[c.end - 1].end);
+            var cls = mins >= s && mins < e ? " is-now" : mins >= e ? " is-done" : "";
+            html += '<li class="w-row' + cls + '" data-cat="' + c.cat + '">' +
+              '<span class="w-time"><span class="w-period">' + c.start + "–" + c.end + "节 </span><b>" +
+              PERIODS[c.start - 1].start + '</b><span class="w-time-rest">–' +
+              PERIODS[c.end - 1].end + "</span></span>" +
+              '<span class="w-name">' + widgetName(c) + "</span>" +
+              '<span class="w-room">' + shortRoom(c.room) + "</span></li>";
+          });
+          html += "</ul>";
+        }
+        el.classList.toggle("w-dense", list.length >= 4);
+        el.innerHTML = html;
+      }
+
+      // ---------- 初始化 ----------
+      renderToday();
+      renderWidget();
+      renderList();
+      setWeek(curWeek);
+      window.addEventListener("resize", updateNowMarks);
+      setInterval(function () { renderToday(); renderWidget(); updateNowMarks(); }, 60000);
+    </script>
+  </body>
+</html>
