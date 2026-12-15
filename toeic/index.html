@@ -129,24 +129,25 @@
       .chip.shaky { background: var(--warn-bg); color: var(--warn); }
       .progress { font-size: 12.5px; color: var(--faint); white-space: nowrap; }
       .chain { list-style: none; margin: 0; padding: 0; position: relative; }
+      /* 圆点与竖线同心：线 left5+宽2、空心点 left2+宽8、实心点 left0+宽12，中心都在 6px */
       .chain::before {
-        content: ""; position: absolute; left: 5px; top: 16px; bottom: 16px;
+        content: ""; position: absolute; left: 5px; top: 23px; bottom: 22px;
         width: 2px; border-radius: 2px; background: var(--line);
       }
       .chain li {
-        position: relative; display: flex; align-items: baseline; gap: 10px;
-        padding: 9px 0 9px 30px; flex-wrap: wrap;
+        position: relative; display: flex; align-items: center; gap: 10px;
+        padding: 9px 0 9px 28px; flex-wrap: wrap;
       }
       .chain li::before {
-        content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+        content: ""; position: absolute; left: 2px; top: 50%; transform: translateY(-50%);
         width: 8px; height: 8px; border-radius: 50%;
         border: 2px solid var(--dot); background: var(--card);
       }
-      .chain li:first-child::before { width: 12px; height: 12px; left: -2px; background: var(--dot); }
-      .word { font-size: 21px; font-weight: 600; letter-spacing: .01em; cursor: pointer; }
+      .chain li:first-child::before { width: 12px; height: 12px; left: 0; background: var(--dot); }
+      .word { font-size: 21px; font-weight: 600; letter-spacing: .01em; cursor: pointer; line-height: 1.2; }
       .chain li:first-child .word { font-size: 25px; font-weight: 700; }
-      .pos { font-size: 14px; color: var(--muted); font-style: italic; }
-      .meaning { font-size: 16px; color: var(--muted); }
+      .pos { font-size: 14px; color: var(--muted); font-style: italic; line-height: 1.2; }
+      .meaning { font-size: 16px; color: var(--muted); line-height: 1.2; min-width: 0; }
       .masked .meaning {
         color: transparent; background: var(--example-bg);
         border-radius: 6px; padding: 0 8px; user-select: none; cursor: pointer;
@@ -241,7 +242,7 @@
         height: 100dvh; overflow: hidden;
         padding: 16px 12px 12px;
       }
-      .widget-inner { padding: 0 12px; min-height: 0; }
+      .widget-inner { padding: 0 12px; min-height: 0; width: 100%; }
       .w-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
       .w-title {
         display: flex; align-items: center; gap: 6px;
@@ -250,28 +251,32 @@
       }
       .w-stage { font-size: 12px; font-weight: 600; color: var(--chip-ink); background: var(--chip-bg); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
       .w-body { display: flex; flex-direction: column; min-height: 0; }
+      /* 定高行 + 居中对齐：圆点中心 = 行高/2，竖线 top/bottom 同值精确连接首尾圆点。
+         圆点与竖线同心（中心 6px）：线 left5+宽2、空心点 left2+宽8、实心点 left0+宽12，
+         不用负偏移，避免被裁剪。 */
       .w-chain { list-style: none; margin: 0; padding: 0; position: relative; }
       .w-chain::before {
-        content: ""; position: absolute; left: 4px; top: 13px; bottom: 13px;
+        content: ""; position: absolute; left: 5px; top: 14px; bottom: 14px;
         width: 2px; border-radius: 2px; background: var(--line);
       }
       .w-chain li {
-        position: relative; display: flex; align-items: baseline; gap: 7px;
-        padding: 4.5px 0 4.5px 24px; white-space: nowrap; overflow: hidden;
+        position: relative; display: flex; align-items: center; gap: 7px;
+        height: 28px; padding: 0 0 0 24px; white-space: nowrap; line-height: 1;
       }
       .w-chain li::before {
-        content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-        width: 7px; height: 7px; border-radius: 50%;
-        border: 2px solid var(--dot); background: transparent;
+        content: ""; position: absolute; left: 2px; top: 50%; transform: translateY(-50%);
+        width: 8px; height: 8px; border-radius: 50%;
+        border: 2px solid var(--dot); background: var(--card);
       }
-      .w-chain li:first-child::before { width: 11px; height: 11px; left: -2px; background: var(--dot); }
-      .w-word { font-size: 17px; font-weight: 600; }
+      .w-chain li:first-child::before { width: 12px; height: 12px; left: 0; background: var(--dot); }
+      .w-word { font-size: 17px; font-weight: 600; line-height: 1.15; flex: none; }
       .w-chain li:first-child .w-word { font-size: 19px; font-weight: 700; }
-      .w-pos { font-size: 12.5px; color: var(--muted); font-style: italic; }
-      .w-meaning { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+      .w-pos { font-size: 12.5px; color: var(--muted); font-style: italic; line-height: 1.15; flex: none; }
+      .w-meaning { font-size: 14px; color: var(--muted); line-height: 1.15; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
       .w-side { margin-top: 12px; }
       .w-example { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
-      .w-example .en { color: var(--ink); }
+      .w-example .en { color: var(--ink); display: block; }
+      .w-example .zh { display: block; }
       .w-progress { margin-top: 12px; }
       .w-progress .lab { font-size: 12px; color: var(--muted); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .w-progress .lab strong { color: var(--accent); }
@@ -281,32 +286,41 @@
       /* Large (4x4): whole group + example + progress, roomy */
       html[data-hatch-size="large"] .w-word { font-size: 19px; }
       html[data-hatch-size="large"] .w-chain li:first-child .w-word { font-size: 22px; }
-      html[data-hatch-size="large"] .w-chain li { padding-top: 6px; padding-bottom: 6px; }
+      html[data-hatch-size="large"] .w-chain li { height: 32px; }
+      html[data-hatch-size="large"] .w-chain::before { top: 16px; bottom: 16px; }
       html[data-hatch-size="large"] .w-meaning { font-size: 15px; }
       html[data-hatch-size="large"] .w-example { font-size: 14px; }
       html[data-hatch-size="large"] .w-side { margin-top: 16px; }
 
-      /* Medium = 2x4 desktop widget: chain left, example + progress right,
-         whole group complete in the wide rectangle */
+      /* Medium = 2x4 desktop widget (~360x168): full-width chain like the CET
+         reference (a side column truncates long words' meanings), example
+         full-width at the bottom, progress at the bottom right.
+         高度预算：上下边距 12+8 + 标题 17+2 + 词链 5 行 x 17.5 + 例句区 5+28 = 160，
+         完整落在 168 内，剩余空间由居中分配。 */
       html[data-hatch-size="medium"] .widget { padding-top: 12px; padding-bottom: 8px; }
-      html[data-hatch-size="medium"] .w-head { margin-bottom: 5px; }
-      html[data-hatch-size="medium"] .w-title { font-size: 14px; line-height: 18px; }
-      html[data-hatch-size="medium"] .w-stage { font-size: 11.5px; }
-      html[data-hatch-size="medium"] .w-body { flex-direction: row; gap: 14px; align-items: stretch; }
-      html[data-hatch-size="medium"] .w-chain { flex: 1.3; min-width: 0; }
-      html[data-hatch-size="medium"] .w-chain li { padding: 1.5px 0 1.5px 22px; line-height: 19px; gap: 6px; }
-      html[data-hatch-size="medium"] .w-word { font-size: 15px; }
-      html[data-hatch-size="medium"] .w-chain li:first-child .w-word { font-size: 16.5px; }
-      html[data-hatch-size="medium"] .w-pos { font-size: 12px; }
-      html[data-hatch-size="medium"] .w-meaning { font-size: 13px; }
-      html[data-hatch-size="medium"] .w-side {
-        flex: 1; min-width: 0; margin-top: 0;
-        border-left: 1px solid var(--border); padding-left: 13px;
-        display: flex; flex-direction: column; justify-content: center;
+      html[data-hatch-size="medium"] .w-head { margin-bottom: 2px; }
+      html[data-hatch-size="medium"] .w-title { font-size: 13.5px; line-height: 17px; }
+      html[data-hatch-size="medium"] .w-stage { font-size: 11px; line-height: 15px; padding: 1px 8px; }
+      html[data-hatch-size="medium"] .w-chain li { height: 17.5px; padding-left: 24px; gap: 6px; }
+      html[data-hatch-size="medium"] .w-chain::before { top: 8.75px; bottom: 8.75px; }
+      html[data-hatch-size="medium"] .w-word { font-size: 14.5px; }
+      html[data-hatch-size="medium"] .w-chain li:first-child .w-word { font-size: 16px; }
+      html[data-hatch-size="medium"] .w-pos { font-size: 11.5px; }
+      html[data-hatch-size="medium"] .w-meaning { font-size: 12.5px; }
+      html[data-hatch-size="medium"] .w-side { margin-top: 5px; position: relative; }
+      html[data-hatch-size="medium"] .w-example {
+        font-size: 11.5px; line-height: 1.2; padding-right: 118px;
       }
-      html[data-hatch-size="medium"] .w-example { font-size: 12.5px; line-height: 1.4; }
-      html[data-hatch-size="medium"] .w-progress { margin-top: 9px; }
-      html[data-hatch-size="medium"] .w-progress .lab { font-size: 11.5px; margin-bottom: 4px; }
+      html[data-hatch-size="medium"] .w-example .en,
+      html[data-hatch-size="medium"] .w-example .zh { display: inline; }
+      html[data-hatch-size="medium"] .w-example .zh { margin-left: 6px; }
+      html[data-hatch-size="medium"] .w-progress {
+        position: absolute; right: 0; bottom: 0; width: 110px; margin-top: 0;
+      }
+      html[data-hatch-size="medium"] .w-progress .lab {
+        font-size: 11px; line-height: 1.25; margin-bottom: 3px; text-align: right;
+      }
+      html[data-hatch-size="medium"] .w-bar { height: 3px; }
 
       /* Small / watch: first three words + progress line */
       html[data-hatch-size="small"] .w-chain li:nth-child(n+4),
@@ -327,15 +341,17 @@
       html[data-hatch-size="small"] .w-chain li,
       html[data-hatch-size="watch"] .w-chain li,
       html[data-hatch-size="watch_round"] .w-chain li {
-        flex-wrap: wrap; white-space: normal; overflow: visible;
-        padding: 3px 0 3px 20px; line-height: 1.25; row-gap: 0;
+        height: 24px; padding-left: 20px; gap: 4px;
       }
+      html[data-hatch-size="small"] .w-chain::before,
+      html[data-hatch-size="watch"] .w-chain::before,
+      html[data-hatch-size="watch_round"] .w-chain::before { top: 12px; bottom: 12px; }
       html[data-hatch-size="small"] .w-word,
-      html[data-hatch-size="watch"] .w-word { font-size: 15px; }
+      html[data-hatch-size="watch"] .w-word { font-size: 13.5px; }
       html[data-hatch-size="small"] .w-chain li:first-child .w-word,
-      html[data-hatch-size="watch"] .w-chain li:first-child .w-word { font-size: 16.5px; }
+      html[data-hatch-size="watch"] .w-chain li:first-child .w-word { font-size: 15.5px; }
       html[data-hatch-size="small"] .w-meaning,
-      html[data-hatch-size="watch"] .w-meaning { font-size: 13px; overflow: visible; }
+      html[data-hatch-size="watch"] .w-meaning { font-size: 11.5px; }
       html[data-hatch-size="small"] .w-side,
       html[data-hatch-size="watch"] .w-side,
       html[data-hatch-size="watch_round"] .w-side { margin-top: 8px; }
@@ -344,9 +360,11 @@
       html[data-hatch-size="watch_round"] .w-progress { margin-top: 0; }
       html[data-hatch-size="watch_round"] .widget-inner { padding: 0 14px; }
       html[data-hatch-size="watch_round"] .w-title { font-size: 12.5px; }
-      html[data-hatch-size="watch_round"] .w-word { font-size: 13px; }
+      html[data-hatch-size="watch_round"] .w-word { font-size: 12.5px; }
       html[data-hatch-size="watch_round"] .w-chain li:first-child .w-word { font-size: 14px; }
-      html[data-hatch-size="watch_round"] .w-meaning { font-size: 12px; overflow: visible; }
+      html[data-hatch-size="watch_round"] .w-meaning { font-size: 11px; }
+      html[data-hatch-size="watch_round"] .w-chain li { height: 22px; }
+      html[data-hatch-size="watch_round"] .w-chain::before { top: 11px; bottom: 11px; }
       html[data-hatch-size="watch"] .w-title,
       html[data-hatch-size="small"] .w-title { font-size: 13.5px; }
       html[data-hatch-size="small"] .w-stage { font-size: 11px; padding: 2px 7px; }
@@ -862,13 +880,13 @@
         });
         document.getElementById("wChain").innerHTML = html;
         document.getElementById("wExample").innerHTML =
-          '<span class="en">' + esc(g[3]) + '</span><br>' + esc(g[4]);
+          '<span class="en">' + esc(g[3]) + '</span><span class="zh">' + esc(g[4]) + "</span>";
         var size = document.documentElement.dataset.hatchSize;
         var lab;
         if (size === "medium") {
           lab = (s.dueCount > 0
             ? "待复习 <strong>" + s.dueCount + " 组</strong>"
-            : "无待复习") + " · 已掌握 " + s.masteredWords + " 词";
+            : "无待复习") + " · 掌握 " + s.masteredWords + " 词";
         } else if (size === "large") {
           lab = (s.dueCount > 0
             ? "待复习 <strong>" + s.dueCount + " 组</strong>"
