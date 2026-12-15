@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>多益派生串记</title><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" /><meta name="apple-mobile-web-app-title" content="多益派生串记" />
+    <script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef1f4;
+        --card: #ffffff;
+        --ink: #1b1e23;
+        --muted: #6b7280;
+        --faint: #9aa3ad;
+        --accent: #ea6a0a;
+        --dot: #f5a623;
+        --line: #f6d9a8;
+        --chip-bg: #fff4e5;
+        --chip-ink: #b45309;
+        --example-bg: #f7f8fa;
+        --border: #e5e8ec;
+        --btn-bg: #ffffff;
+        --btn-ink: #1b1e23;
+        --good: #15803d;
+        --good-bg: #e8f6ec;
+        --warn: #b45309;
+        --warn-bg: #fdf0dd;
+        --track: #eceff3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101315;
+          --card: #1c2025;
+          --ink: #f2f4f6;
+          --muted: #a7b0ba;
+          --faint: #7c8794;
+          --accent: #fb923c;
+          --dot: #fbbf24;
+          --line: #5b4a26;
+          --chip-bg: #33270f;
+          --chip-ink: #fcd34d;
+          --example-bg: #23282e;
+          --border: #2c323a;
+          --btn-bg: #1c2025;
+          --btn-ink: #f2f4f6;
+          --good: #4ade80;
+          --good-bg: #17301f;
+          --warn: #fbbf24;
+          --warn-bg: #33270f;
+          --track: #2c323a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; min-height: 44px; }
+
+      /* ---------- App view ---------- */
+      .app { max-width: 620px; margin: 0 auto; padding: 20px 16px 28px; }
+      .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 4px 14px; }
+      .title { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+      .title svg { flex: none; }
+      .date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 20px 22px 18px;
+        box-shadow: 0 6px 24px rgba(20, 24, 30, .06);
+      }
+
+      /* Goal + record overview */
+      .overview { padding: 16px 18px 14px; margin-bottom: 14px; }
+      .goal-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .goal { font-size: 15px; color: var(--muted); }
+      .goal strong { font-size: 22px; color: var(--accent); font-weight: 800; margin-left: 2px; }
+      .goal-note { font-size: 12.5px; color: var(--chip-ink); background: var(--chip-bg); padding: 3px 9px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+      .goal-sub { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 5px; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+      .stat { background: var(--example-bg); border-radius: 14px; padding: 10px 6px 8px; text-align: center; }
+      .stat .num { font-size: 21px; font-weight: 800; line-height: 1.15; }
+      .stat .num small { font-size: 12px; font-weight: 600; color: var(--muted); }
+      .stat .lab { font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .stage-now { margin-top: 14px; }
+      .stage-now-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-bottom: 6px; }
+      .stage-now-row .name { font-weight: 700; }
+      .stage-now-row .count { color: var(--muted); white-space: nowrap; }
+      .bar { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+      .bar > div { height: 100%; border-radius: 999px; background: var(--accent); transition: width .35s ease; }
+      @media (prefers-reduced-motion: reduce) { .bar > div { transition: none; } }
+
+      /* Word card */
+      .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chip {
+        background: var(--chip-bg); color: var(--chip-ink);
+        font-size: 12.5px; font-weight: 600;
+        padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+      }
+      .chip.plain { background: var(--example-bg); color: var(--muted); }
+      .chip.done { background: var(--good-bg); color: var(--good); }
+      .chip.shaky { background: var(--warn-bg); color: var(--warn); }
+      .progress { font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+      .chain { list-style: none; margin: 0; padding: 0; position: relative; }
+      .chain::before {
+        content: ""; position: absolute; left: 5px; top: 16px; bottom: 16px;
+        width: 2px; border-radius: 2px; background: var(--line);
+      }
+      .chain li {
+        position: relative; display: flex; align-items: baseline; gap: 10px;
+        padding: 9px 0 9px 30px; flex-wrap: wrap;
+      }
+      .chain li::before {
+        content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+        width: 8px; height: 8px; border-radius: 50%;
+        border: 2px solid var(--dot); background: var(--card);
+      }
+      .chain li:first-child::before { width: 12px; height: 12px; left: -2px; background: var(--dot); }
+      .word { font-size: 21px; font-weight: 600; letter-spacing: .01em; cursor: pointer; }
+      .chain li:first-child .word { font-size: 25px; font-weight: 700; }
+      .pos { font-size: 14px; color: var(--muted); font-style: italic; }
+      .meaning { font-size: 16px; color: var(--muted); }
+      .masked .meaning {
+        color: transparent; background: var(--example-bg);
+        border-radius: 6px; padding: 0 8px; user-select: none; cursor: pointer;
+      }
+      .masked li.revealed .meaning { color: var(--muted); background: transparent; padding: 0; }
+      .example {
+        margin-top: 16px; background: var(--example-bg);
+        border-radius: 14px; padding: 12px 14px;
+      }
+      .example .label { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; color: var(--accent); margin-bottom: 5px; }
+      .example .en { font-size: 15.5px; line-height: 1.45; }
+      .example .zh { font-size: 13.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+      /* Mark mastered / shaky */
+      .mark { display: flex; gap: 10px; margin-top: 14px; }
+      .mark button {
+        flex: 1; border-radius: 14px; font-size: 15px; font-weight: 700; padding: 10px 6px;
+        border: 1.5px solid var(--border); background: var(--btn-bg); color: var(--muted);
+      }
+      .mark button:active { transform: scale(.98); }
+      .mark .mastered.on { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+      .mark .shaky.on { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+
+      .controls { display: flex; gap: 10px; margin-top: 14px; }
+      .controls button {
+        flex: 1; border: 1px solid var(--border); background: var(--btn-bg); color: var(--btn-ink);
+        border-radius: 14px; font-size: 15px; font-weight: 600; padding: 10px 6px;
+      }
+      .controls button:active { transform: scale(.98); }
+      .controls button:disabled { opacity: .4; cursor: default; transform: none; }
+      .controls .today { flex: .8; }
+      .tools { display: flex; gap: 10px; margin-top: 10px; }
+      .tools button {
+        flex: 1; border: 1px dashed var(--border); background: transparent; color: var(--muted);
+        border-radius: 14px; font-size: 14px; padding: 9px 6px;
+      }
+      .tools button.on { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+      /* Stage roadmap */
+      .roadmap { margin-top: 14px; padding: 16px 18px 10px; }
+      .roadmap h2 { font-size: 15px; margin: 0 0 4px; }
+      .roadmap .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+      .stage-row {
+        display: block; width: 100%; text-align: left; background: none; border: none;
+        border-top: 1px solid var(--border); padding: 11px 2px 12px; color: var(--ink);
+      }
+      .stage-row:first-of-type { border-top: none; }
+      .stage-row .row-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+      .stage-row .s-name { font-size: 14.5px; font-weight: 700; }
+      .stage-row .s-name .now { color: var(--accent); font-size: 12px; font-weight: 700; margin-left: 6px; }
+      .stage-row .s-meta { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+      .stage-row .bar { height: 6px; }
+      .plan {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--border);
+        font-size: 13.5px;
+      }
+      .plan strong { color: var(--accent); }
+      .plan a { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; padding: 6px 2px; }
+
+      /* Review queue */
+      .review { margin-top: 14px; padding: 16px 18px 12px; }
+      .review h2 { font-size: 15px; margin: 0; display: flex; align-items: center; gap: 8px; }
+      .review .sub { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 5px 0 6px; }
+      .review-row {
+        display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px;
+        text-align: left; background: none; border: none; border-top: 1px solid var(--border);
+        padding: 10px 2px; color: var(--ink); min-height: 48px;
+      }
+      .review-row .r-main { min-width: 0; }
+      .review-row .r-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .review-row .r-title .r-word { color: var(--accent); }
+      .review-row .r-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .pill { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex: none; }
+      .pill.done { background: var(--good-bg); color: var(--good); }
+      .pill.shaky { background: var(--warn-bg); color: var(--warn); }
+      .pill.due { background: var(--chip-bg); color: var(--chip-ink); }
+      .empty { font-size: 13.5px; color: var(--muted); padding: 10px 2px 12px; border-top: 1px solid var(--border); line-height: 1.55; }
+      .review details { border-top: 1px solid var(--border); margin-top: 2px; }
+      .review summary {
+        font-size: 14px; font-weight: 700; color: var(--accent); cursor: pointer;
+        padding: 12px 2px; list-style: none;
+      }
+      .review summary::-webkit-details-marker { display: none; }
+      .hint { text-align: center; font-size: 12.5px; color: var(--faint); margin-top: 16px; line-height: 1.6; }
+
+      /* ---------- Widget view ---------- */
+      .widget { display: none; }
+      html[data-hatch-view="widget"] .app { display: none; }
+      html[data-hatch-view="widget"] .widget {
+        display: flex; flex-direction: column; justify-content: center;
+        height: 100dvh; overflow: hidden;
+        padding: 16px 12px 12px;
+      }
+      .widget-inner { padding: 0 12px; min-height: 0; }
+      .w-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+      .w-title {
+        display: flex; align-items: center; gap: 6px;
+        font-size: 15px; font-weight: 700; color: var(--accent);
+        white-space: nowrap;
+      }
+      .w-stage { font-size: 12px; font-weight: 600; color: var(--chip-ink); background: var(--chip-bg); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+      .w-body { display: flex; flex-direction: column; min-height: 0; }
+      .w-chain { list-style: none; margin: 0; padding: 0; position: relative; }
+      .w-chain::before {
+        content: ""; position: absolute; left: 4px; top: 13px; bottom: 13px;
+        width: 2px; border-radius: 2px; background: var(--line);
+      }
+      .w-chain li {
+        position: relative; display: flex; align-items: baseline; gap: 7px;
+        padding: 4.5px 0 4.5px 24px; white-space: nowrap; overflow: hidden;
+      }
+      .w-chain li::before {
+        content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+        width: 7px; height: 7px; border-radius: 50%;
+        border: 2px solid var(--dot); background: transparent;
+      }
+      .w-chain li:first-child::before { width: 11px; height: 11px; left: -2px; background: var(--dot); }
+      .w-word { font-size: 17px; font-weight: 600; }
+      .w-chain li:first-child .w-word { font-size: 19px; font-weight: 700; }
+      .w-pos { font-size: 12.5px; color: var(--muted); font-style: italic; }
+      .w-meaning { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+      .w-side { margin-top: 12px; }
+      .w-example { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+      .w-example .en { color: var(--ink); }
+      .w-progress { margin-top: 12px; }
+      .w-progress .lab { font-size: 12px; color: var(--muted); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .w-progress .lab strong { color: var(--accent); }
+      .w-bar { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+      .w-bar > div { height: 100%; border-radius: 999px; background: var(--accent); }
+
+      /* Large (4x4): whole group + example + progress, roomy */
+      html[data-hatch-size="large"] .w-word { font-size: 19px; }
+      html[data-hatch-size="large"] .w-chain li:first-child .w-word { font-size: 22px; }
+      html[data-hatch-size="large"] .w-chain li { padding-top: 6px; padding-bottom: 6px; }
+      html[data-hatch-size="large"] .w-meaning { font-size: 15px; }
+      html[data-hatch-size="large"] .w-example { font-size: 14px; }
+      html[data-hatch-size="large"] .w-side { margin-top: 16px; }
+
+      /* Medium = 2x4 desktop widget: chain left, example + progress right,
+         whole group complete in the wide rectangle */
+      html[data-hatch-size="medium"] .widget { padding-top: 12px; padding-bottom: 8px; }
+      html[data-hatch-size="medium"] .w-head { margin-bottom: 5px; }
+      html[data-hatch-size="medium"] .w-title { font-size: 14px; line-height: 18px; }
+      html[data-hatch-size="medium"] .w-stage { font-size: 11.5px; }
+      html[data-hatch-size="medium"] .w-body { flex-direction: row; gap: 14px; align-items: stretch; }
+      html[data-hatch-size="medium"] .w-chain { flex: 1.3; min-width: 0; }
+      html[data-hatch-size="medium"] .w-chain li { padding: 1.5px 0 1.5px 22px; line-height: 19px; gap: 6px; }
+      html[data-hatch-size="medium"] .w-word { font-size: 15px; }
+      html[data-hatch-size="medium"] .w-chain li:first-child .w-word { font-size: 16.5px; }
+      html[data-hatch-size="medium"] .w-pos { font-size: 12px; }
+      html[data-hatch-size="medium"] .w-meaning { font-size: 13px; }
+      html[data-hatch-size="medium"] .w-side {
+        flex: 1; min-width: 0; margin-top: 0;
+        border-left: 1px solid var(--border); padding-left: 13px;
+        display: flex; flex-direction: column; justify-content: center;
+      }
+      html[data-hatch-size="medium"] .w-example { font-size: 12.5px; line-height: 1.4; }
+      html[data-hatch-size="medium"] .w-progress { margin-top: 9px; }
+      html[data-hatch-size="medium"] .w-progress .lab { font-size: 11.5px; margin-bottom: 4px; }
+
+      /* Small / watch: first three words + progress line */
+      html[data-hatch-size="small"] .w-chain li:nth-child(n+4),
+      html[data-hatch-size="watch"] .w-chain li:nth-child(n+4),
+      html[data-hatch-size="watch_round"] .w-chain li:nth-child(n+4) { display: none; }
+      html[data-hatch-size="small"] .w-pos,
+      html[data-hatch-size="watch"] .w-pos,
+      html[data-hatch-size="watch_round"] .w-pos,
+      html[data-hatch-size="small"] .w-example,
+      html[data-hatch-size="watch"] .w-example,
+      html[data-hatch-size="watch_round"] .w-example,
+      html[data-hatch-size="small"] .w-stage,
+      html[data-hatch-size="watch"] .w-stage,
+      html[data-hatch-size="watch_round"] .w-stage { display: none; }
+      html[data-hatch-size="small"] .w-progress .lab,
+      html[data-hatch-size="watch"] .w-progress .lab,
+      html[data-hatch-size="watch_round"] .w-progress .lab { font-size: 11.5px; }
+      html[data-hatch-size="small"] .w-chain li,
+      html[data-hatch-size="watch"] .w-chain li,
+      html[data-hatch-size="watch_round"] .w-chain li {
+        flex-wrap: wrap; white-space: normal; overflow: visible;
+        padding: 3px 0 3px 20px; line-height: 1.25; row-gap: 0;
+      }
+      html[data-hatch-size="small"] .w-word,
+      html[data-hatch-size="watch"] .w-word { font-size: 15px; }
+      html[data-hatch-size="small"] .w-chain li:first-child .w-word,
+      html[data-hatch-size="watch"] .w-chain li:first-child .w-word { font-size: 16.5px; }
+      html[data-hatch-size="small"] .w-meaning,
+      html[data-hatch-size="watch"] .w-meaning { font-size: 13px; overflow: visible; }
+      html[data-hatch-size="small"] .w-side,
+      html[data-hatch-size="watch"] .w-side,
+      html[data-hatch-size="watch_round"] .w-side { margin-top: 8px; }
+      html[data-hatch-size="small"] .w-progress,
+      html[data-hatch-size="watch"] .w-progress,
+      html[data-hatch-size="watch_round"] .w-progress { margin-top: 0; }
+      html[data-hatch-size="watch_round"] .widget-inner { padding: 0 14px; }
+      html[data-hatch-size="watch_round"] .w-title { font-size: 12.5px; }
+      html[data-hatch-size="watch_round"] .w-word { font-size: 13px; }
+      html[data-hatch-size="watch_round"] .w-chain li:first-child .w-word { font-size: 14px; }
+      html[data-hatch-size="watch_round"] .w-meaning { font-size: 12px; overflow: visible; }
+      html[data-hatch-size="watch"] .w-title,
+      html[data-hatch-size="small"] .w-title { font-size: 13.5px; }
+      html[data-hatch-size="small"] .w-stage { font-size: 11px; padding: 2px 7px; }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <div class="head">
+        <div class="title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#f97316"/><circle cx="8" cy="7" r="1.8" fill="#fff"/><circle cx="8" cy="12" r="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="8" cy="17" r="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M8 9v1.5M8 14v1.5" stroke="#fff" stroke-width="1.4"/><path d="M12.5 7h5M12.5 12h5M12.5 17h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          派生串记 - 多益
+        </div>
+        <div class="date" id="dateLabel"></div>
+      </div>
+
+      <section class="card overview" aria-label="词汇量记录总览">
+        <div class="goal-row">
+          <div class="goal">毕业推甄目标<strong>多益 750</strong></div>
+          <span class="goal-note">730+ 具竞争力</span>
+        </div>
+        <div class="goal-sub">中字辈理工 / 资工推甄参考：650–700 是不拖后腿的底线，750 左右较稳。从国中核心词开始，每天一组往上爬。</div>
+        <div class="stats">
+          <div class="stat"><div class="num" id="statWords">0</div><div class="lab">已掌握词数</div></div>
+          <div class="stat"><div class="num" id="statGroups">0</div><div class="lab">完成组数</div></div>
+          <div class="stat"><div class="num" id="statStreak">0<small> 天</small></div><div class="lab">连续学习</div></div>
+          <div class="stat"><div class="num" id="statDue">0<small> 组</small></div><div class="lab">今日待复习</div></div>
+        </div>
+        <div class="stage-now">
+          <div class="stage-now-row">
+            <span class="name" id="stageNowName"></span>
+            <span class="count" id="stageNowCount"></span>
+          </div>
+          <div class="bar"><div id="stageNowBar" style="width:0%"></div></div>
+        </div>
+        <div class="plan">
+          <span id="planText"></span>
+          <a href="#reviewCard">复习入口 →</a>
+        </div>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <div class="meta">
+          <span class="chips">
+            <span class="chip" id="stageChip"></span>
+            <span class="chip plain" id="themeChip"></span>
+            <span class="chip" id="statusChip" hidden></span>
+          </span>
+          <span class="progress" id="progressLabel"></span>
+        </div>
+        <ul class="chain" id="chain"></ul>
+        <div class="example">
+          <div class="label">例句</div>
+          <div class="en" id="exampleEn"></div>
+          <div class="zh" id="exampleZh"></div>
+        </div>
+        <div class="mark">
+          <button id="masteredBtn" class="mastered" type="button" aria-pressed="false">已掌握这组</button>
+          <button id="shakyBtn" class="shaky" type="button" aria-pressed="false">还不熟，继续练</button>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button id="prevBtn" type="button">← 上一组</button>
+        <button id="todayBtn" class="today" type="button">今天</button>
+        <button id="nextBtn" type="button">下一组 →</button>
+      </div>
+      <div class="tools">
+        <button id="maskBtn" type="button">遮住释义自测</button>
+        <button id="speakBtn" type="button">朗读整组</button>
+      </div>
+
+      <section class="card review" id="reviewCard" aria-label="复习队列">
+        <h2>复习队列 <span class="pill due" id="dueCount"></span></h2>
+        <div class="sub">背过的组按 1 天、3 天、7 天、14 天轮回复习；标记「不熟」的次日再出现。点一组去复习，标记后自动排下一次。</div>
+        <div id="dueList"></div>
+        <details id="allLearned">
+          <summary id="allSummary">查看全部背过的组</summary>
+          <div id="learnedList"></div>
+        </details>
+      </section>
+
+      <section class="card roadmap" aria-label="四阶段路线">
+        <h2>四阶段路线</h2>
+        <div class="sub">点任意阶段跳到它的第一组 · 新词按实际完成推进，漏看不跳过</div>
+        <div id="stageList"></div>
+      </section>
+
+      <p class="hint">点单词听发音 · 进度按实际完成推进，漏看不跳过<br>记录保存在这台设备的浏览器里</p>
+    </main>
+
+    <section class="widget" aria-label="今日多益派生词">
+      <div class="widget-inner">
+        <div class="w-head">
+          <div class="w-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#f97316"/><circle cx="8" cy="7" r="1.8" fill="#fff"/><circle cx="8" cy="12" r="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="8" cy="17" r="1.5" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M8 9v1.5M8 14v1.5" stroke="#fff" stroke-width="1.4"/><path d="M12.5 7h5M12.5 12h5M12.5 17h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            派生串记 - 多益
+          </div>
+          <span class="w-stage" id="wStage"></span>
+        </div>
+        <div class="w-body">
+          <ul class="w-chain" id="wChain"></ul>
+          <div class="w-side">
+            <div class="w-example" id="wExample"></div>
+            <div class="w-progress">
+              <div class="lab" id="wProgressLab"></div>
+              <div class="w-bar"><div id="wProgressBar" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // 四个阶段：从国中核心词爬坡到多益 730 目标词
+      var STAGES = [
+        { name: "阶段一 · 国中核心", short: "国中核心", target: "目标约 350 分", desc: "最常用词，先串起来" },
+        { name: "阶段二 · 高中进阶", short: "高中进阶", target: "目标约 500 分", desc: "高中词补齐，派生规律成形" },
+        { name: "阶段三 · 多益 550", short: "多益 550", target: "目标 550–650 分", desc: "职场基础词，过毕业门槛" },
+        { name: "阶段四 · 多益 730", short: "多益 730", target: "目标 730+ 分", desc: "推甄竞争力词，冲 750" }
+      ];
+      // 每组：[阶段序号, 主题, [[单词, 词性, 释义], ...], 例句, 例句翻译]，每阶段 20 组
+      var GROUPS = [
+        // ---- 阶段一：国中核心 ----
+        [0,"帮助",[["help","v.","帮助"],["helper","n.","帮手"],["helpful","adj.","有帮助的"],["helpless","adj.","无助的"]],"Thank you for your helpful advice.","谢谢你有帮助的建议。"],
+        [0,"快乐",[["happy","adj.","快乐的"],["happiness","n.","幸福"],["happily","adv.","快乐地"],["unhappy","adj.","不快乐的"]],"She smiled happily at the news.","听到消息，她开心地笑了。"],
+        [0,"关心",[["care","v./n.","关心"],["careful","adj.","小心的"],["carefully","adv.","小心地"],["careless","adj.","粗心的"]],"Be careful when you cross the road.","过马路时要小心。"],
+        [0,"使用",[["use","v.","使用"],["useful","adj.","有用的"],["useless","adj.","无用的"],["user","n.","使用者"],["reuse","v.","再利用"]],"This app is very useful for study.","这个应用对学习很有用。"],
+        [0,"玩耍",[["play","v.","玩；打球"],["player","n.","运动员；玩家"],["playful","adj.","爱玩的"],["playground","n.","操场"],["replay","v.","重播；重赛"]],"The player scored two goals today.","这名球员今天进了两个球。"],
+        [0,"工作",[["work","v./n.","工作"],["worker","n.","工人"],["working","adj.","工作的"],["homework","n.","家庭作业"],["workplace","n.","工作场所"]],"I finish my homework before dinner.","我晚饭前写完家庭作业。"],
+        [0,"学习",[["learn","v.","学习"],["learner","n.","学习者"],["learning","n.","学习"],["learned","adj.","有学问的"]],"Learning English takes time.","学英文需要时间。"],
+        [0,"朋友",[["friend","n.","朋友"],["friendly","adj.","友好的"],["friendship","n.","友谊"],["unfriendly","adj.","不友好的"]],"She is friendly to everyone.","她对每个人都很友好。"],
+        [0,"健康",[["health","n.","健康"],["healthy","adj.","健康的"],["unhealthy","adj.","不健康的"],["healthily","adv.","健康地"]],"Eat healthy food every day.","每天吃健康的食物。"],
+        [0,"危险",[["danger","n.","危险"],["dangerous","adj.","危险的"],["dangerously","adv.","危险地"],["endanger","v.","使陷入危险"]],"It is dangerous to swim here.","在这里游泳很危险。"],
+        [0,"强壮",[["strong","adj.","强壮的；强的"],["strength","n.","力量"],["strongly","adv.","强烈地"],["strengthen","v.","加强"]],"Exercise can strengthen your body.","运动能强健你的身体。"],
+        [0,"安全",[["safe","adj.","安全的"],["safety","n.","安全"],["safely","adv.","安全地"],["unsafe","adj.","不安全的"]],"Drive safely on rainy days.","雨天开车要安全。"],
+        [0,"亲切",[["kind","adj.","亲切的"],["kindness","n.","亲切"],["kindly","adv.","亲切地"],["unkind","adj.","不亲切的"]],"Thank you for your kindness.","谢谢你的好意。"],
+        [0,"容易",[["easy","adj.","容易的"],["easily","adv.","容易地"],["ease","n.","容易；舒适"],["uneasy","adj.","不安的"]],"This question is easy to answer.","这道题很容易回答。"],
+        [0,"干净",[["clean","adj./v.","干净的；打扫"],["cleaner","n.","清洁工"],["cleaning","n.","打扫"],["cleanliness","n.","清洁"],["unclean","adj.","不干净的"]],"Please keep your room clean.","请保持房间干净。"],
+        [0,"拜访",[["visit","v.","拜访；参观"],["visitor","n.","访客"],["visiting","adj.","访问的"],["revisit","v.","再访"]],"Many visitors come here in summer.","夏天很多访客来这里。"],
+        [0,"旅行",[["travel","v.","旅行"],["traveler","n.","旅行者"],["traveling","n.","旅行"],["travel agency","n.","旅行社"]],"I want to travel to Japan someday.","我想有一天去日本旅行。"],
+        [0,"音乐",[["music","n.","音乐"],["musical","adj.","音乐的"],["musician","n.","音乐家"]],"He is a famous musician.","他是一位有名的音乐家。"],
+        [0,"下雨",[["rain","n./v.","雨；下雨"],["rainy","adj.","多雨的"],["rainbow","n.","彩虹"],["raincoat","n.","雨衣"],["rainfall","n.","降雨量"]],"Take a raincoat on rainy days.","雨天带件雨衣。"],
+        [0,"家",[["home","n.","家"],["hometown","n.","家乡"],["homeless","adj.","无家可归的"],["homemade","adj.","自制的"]],"My hometown is a small town.","我的家乡是个小镇。"],
+        // ---- 阶段二：高中进阶 ----
+        [1,"行动",[["act","v.","行动"],["action","n.","行动"],["active","adj.","积极的；活跃的"],["actor","n.","演员"],["activity","n.","活动"]],"He is active in school activities.","他积极参加学校活动。"],
+        [1,"创造",[["create","v.","创造"],["creation","n.","创造"],["creative","adj.","有创意的"],["creator","n.","创造者"],["creativity","n.","创造力"]],"Children are very creative.","孩子们很有创造力。"],
+        [1,"决定",[["decide","v.","决定"],["decision","n.","决定"],["decisive","adj.","果断的"],["decisively","adv.","果断地"]],"We need to make a decision today.","我们今天需要做出决定。"],
+        [1,"发展",[["develop","v.","发展；开发"],["development","n.","发展"],["developer","n.","开发者"],["developed","adj.","发达的"],["developing","adj.","发展中的"]],"The firm is developing a new app.","公司正在开发一款新应用。"],
+        [1,"不同",[["differ","v.","不同"],["difference","n.","差异"],["different","adj.","不同的"],["differently","adv.","不同地"]],"These two phones are different.","这两支手机不一样。"],
+        [1,"收集",[["collect","v.","收集"],["collection","n.","收藏；收集"],["collector","n.","收藏家"],["collective","adj.","集体的"]],"He has a large stamp collection.","他收藏了很多邮票。"],
+        [1,"保护",[["protect","v.","保护"],["protection","n.","保护"],["protective","adj.","保护的"],["protector","n.","保护者"]],"Wear a hat to protect your skin.","戴帽子保护皮肤。"],
+        [1,"准备",[["prepare","v.","准备"],["preparation","n.","准备"],["prepared","adj.","准备好的"],["preparatory","adj.","预备的"]],"Please prepare the documents early.","请提前准备好文件。"],
+        [1,"改进",[["improve","v.","改进；提高"],["improvement","n.","改进"],["improved","adj.","改进的"],["improving","adj.","正在改善的"]],"His English improved a lot this year.","他今年英文进步很多。"],
+        [1,"成功",[["succeed","v.","成功"],["success","n.","成功"],["successful","adj.","成功的"],["successfully","adv.","成功地"]],"The launch was a great success.","这次发布非常成功。"],
+        [1,"竞争",[["compete","v.","竞争"],["competition","n.","竞争；比赛"],["competitor","n.","竞争对手"],["competitive","adj.","有竞争力的"]],"Our prices are competitive here.","我们的价格在这里很有竞争力。"],
+        [1,"沟通",[["communicate","v.","沟通"],["communication","n.","沟通；通讯"],["communicative","adj.","善于沟通的"],["communicator","n.","沟通者"]],"Good communication prevents mistakes.","良好的沟通能避免错误。"],
+        [1,"表达",[["express","v.","表达"],["expression","n.","表达；表情"],["expressive","adj.","富有表现力的"],["expressly","adv.","明确地"]],"Please express your opinion freely.","请自由表达你的意见。"],
+        [1,"吸引",[["attract","v.","吸引"],["attraction","n.","吸引力；景点"],["attractive","adj.","有吸引力的"],["attractively","adv.","吸引人地"]],"The park is a popular attraction.","这个公园是很受欢迎的景点。"],
+        [1,"预防",[["prevent","v.","预防；阻止"],["prevention","n.","预防"],["preventive","adj.","预防性的"],["preventable","adj.","可预防的"]],"Regular checks prevent breakdowns.","定期检查能预防故障。"],
+        [1,"生产",[["produce","v.","生产"],["product","n.","产品"],["production","n.","生产；产量"],["productive","adj.","高产的"],["productivity","n.","生产率"]],"Production rose ten percent this year.","今年产量增长了百分之十。"],
+        [1,"管理",[["manage","v.","管理"],["manager","n.","经理"],["management","n.","管理；管理层"],["manageable","adj.","可管理的"]],"The new manager starts next Monday.","新经理下周一入职。"],
+        [1,"雇用",[["employ","v.","雇用"],["employee","n.","员工"],["employer","n.","雇主"],["employment","n.","就业；雇用"],["unemployed","adj.","失业的"]],"The company will employ new staff.","公司将雇用新员工。"],
+        [1,"文化",[["culture","n.","文化"],["cultural","adj.","文化的"],["culturally","adv.","在文化上"],["multicultural","adj.","多元文化的"]],"We learned about Japanese culture.","我们了解了日本文化。"],
+        [1,"社会",[["society","n.","社会"],["social","adj.","社会的"],["socially","adv.","在社交上"],["sociable","adj.","好交际的"]],"Social media changes our lives.","社交媒体改变了我们的生活。"],
+        // ---- 阶段三：多益 550 ----
+        [2,"申请",[["apply","v.","申请；应用"],["application","n.","申请；应用"],["applicant","n.","申请人"],["applicable","adj.","适用的"]],"Please submit your application by Friday.","请在周五前提交你的申请。"],
+        [2,"出席",[["attend","v.","参加；出席"],["attendance","n.","出席；出勤"],["attendant","n.","服务人员"],["attentive","adj.","专心的"]],"Attendance at the meeting is required.","会议必须出席。"],
+        [2,"公告",[["announce","v.","宣布"],["announcement","n.","公告；宣布"],["announcer","n.","播音员"],["announced","adj.","已宣布的"]],"They will announce the results tomorrow.","他们明天公布结果。"],
+        [2,"批准",[["approve","v.","批准；赞成"],["approval","n.","批准；认可"],["approved","adj.","已批准的"],["disapprove","v.","不赞成"]],"The budget needs approval first.","预算需要先得到批准。"],
+        [2,"安排",[["arrange","v.","安排"],["arrangement","n.","安排；布置"],["arranged","adj.","已安排的"],["rearrange","v.","重新安排"]],"We arranged a meeting for Tuesday.","我们安排了周二的会议。"],
+        [2,"协助",[["assist","v.","协助"],["assistance","n.","帮助"],["assistant","n.","助理"],["assisted","adj.","受协助的"]],"An assistant will help you register.","一名助理会帮你登记。"],
+        [2,"确认",[["confirm","v.","确认"],["confirmation","n.","确认；确认函"],["confirmed","adj.","已确认的"],["unconfirmed","adj.","未确认的"]],"Please confirm your reservation by email.","请通过邮件确认你的预订。"],
+        [2,"咨询",[["consult","v.","咨询；请教"],["consultant","n.","顾问"],["consultation","n.","咨询；商议"],["consulting","adj.","咨询的"]],"We hired a consultant for the plan.","我们为这个计划聘请了一位顾问。"],
+        [2,"合同",[["contract","n./v.","合同；签约"],["contractor","n.","承包商"],["contractual","adj.","合同的"],["contracted","adj.","已签约的"]],"Both sides signed the contract yesterday.","双方昨天签署了合同。"],
+        [2,"递送",[["deliver","v.","递送；交付"],["delivery","n.","递送；交付"],["deliverable","adj.","可交付的"],["delivered","adj.","已送达的"]],"Delivery usually takes three days.","递送通常需要三天。"],
+        [2,"依赖",[["depend","v.","依赖；取决于"],["dependent","adj.","依赖的"],["dependence","n.","依赖"],["dependable","adj.","可靠的"],["independent","adj.","独立的"]],"The schedule depends on the weather.","日程取决于天气。"],
+        [2,"指示",[["direct","adj./v.","直接的；指导"],["direction","n.","方向；指示"],["director","n.","主管；董事"],["directly","adv.","直接地"],["directory","n.","名录"]],"Please contact the director directly.","请直接联系主管。"],
+        [2,"效果",[["effect","n.","影响；效果"],["effective","adj.","有效的"],["effectively","adv.","有效地"],["effectiveness","n.","有效性"],["ineffective","adj.","无效的"]],"The new policy was effective at once.","新政策立即生效。"],
+        [2,"效率",[["efficient","adj.","高效的"],["efficiency","n.","效率"],["efficiently","adv.","高效地"],["inefficient","adj.","低效的"]],"We need a more efficient process.","我们需要一个更高效的流程。"],
+        [2,"评估",[["evaluate","v.","评估"],["evaluation","n.","评估"],["evaluator","n.","评估者"],["reevaluate","v.","重新评估"]],"Managers evaluate staff every six months.","经理每六个月评估一次员工。"],
+        [2,"扩张",[["expand","v.","扩张；扩大"],["expansion","n.","扩张"],["expansive","adj.","广阔的"],["expandable","adj.","可扩展的"]],"The company will expand into Asia.","公司将扩张到亚洲市场。"],
+        [2,"费用",[["expense","n.","费用"],["expensive","adj.","昂贵的"],["expenditure","n.","支出"],["inexpensive","adj.","便宜的"]],"Travel expenses will be reimbursed.","差旅费用将得到报销。"],
+        [2,"经验",[["experience","n.","经验；经历"],["experienced","adj.","有经验的"],["inexperienced","adj.","缺乏经验的"],["work experience","n.","工作经验"]],"She has five years of sales experience.","她有五年的销售经验。"],
+        [2,"延期",[["extend","v.","延长；延期"],["extension","n.","延期；分机"],["extensive","adj.","广泛的"],["extensively","adv.","广泛地"]],"The deadline was extended by a week.","截止日期延长了一周。"],
+        [2,"财务",[["finance","n.","财务；金融"],["financial","adj.","财务的"],["financially","adv.","在财务上"],["financier","n.","金融家"]],"Please send the financial report today.","请今天发送财务报告。"],
+        // ---- 阶段四：多益 730 ----
+        [3,"谈判",[["negotiate","v.","谈判；协商"],["negotiation","n.","谈判"],["negotiator","n.","谈判者"],["negotiable","adj.","可协商的"]],"We negotiated a better price.","我们谈到了一个更好的价格。"],
+        [3,"运营",[["operate","v.","运营；操作"],["operation","n.","运营；手术"],["operator","n.","操作员；接线员"],["operational","adj.","可运行的；运营的"]],"The new system is now operational.","新系统现在已经可以运行了。"],
+        [3,"组织",[["organize","v.","组织；安排"],["organization","n.","组织；机构"],["organizer","n.","组织者"],["organized","adj.","有条理的"],["organizational","adj.","组织的"]],"She organized the conference very well.","她把会议组织得很好。"],
+        [3,"表现",[["perform","v.","执行；表演"],["performance","n.","表现；业绩"],["performer","n.","表演者"],["performing","adj.","表演的"]],"His performance exceeded expectations.","他的表现超出了预期。"],
+        [3,"晋升促销",[["promote","v.","晋升；促销"],["promotion","n.","晋升；促销"],["promoter","n.","推广者"],["promotional","adj.","促销的"]],"She received a promotion last month.","她上个月得到了晋升。"],
+        [3,"提案",[["propose","v.","提议"],["proposal","n.","提案"],["proposition","n.","提议；主张"],["proposed","adj.","提议的"]],"Please review the proposal before Friday.","请在周五前审查这份提案。"],
+        [3,"提供",[["provide","v.","提供"],["provision","n.","提供；条款"],["provider","n.","提供者"],["provisional","adj.","临时的"]],"The hotel provides free breakfast.","酒店提供免费早餐。"],
+        [3,"资格",[["qualify","v.","取得资格；使合格"],["qualification","n.","资格；资质"],["qualified","adj.","合格的"],["unqualified","adj.","不合格的"]],"You must be qualified for this position.","你必须具备这个职位的资格。"],
+        [3,"推荐",[["recommend","v.","推荐；建议"],["recommendation","n.","推荐；建议"],["recommended","adj.","推荐的"],["recommendable","adj.","值得推荐的"]],"I recommend booking early.","我建议提前预订。"],
+        [3,"减少",[["reduce","v.","减少"],["reduction","n.","减少；削减"],["reduced","adj.","减少的；打折的"],["reducible","adj.","可减少的"]],"We reduced costs by fifteen percent.","我们把成本降低了百分之十五。"],
+        [3,"登记",[["register","v.","登记；注册"],["registration","n.","登记；注册"],["registered","adj.","已注册的"],["registrar","n.","登记员"]],"Registration closes on March 1.","登记于3月1日截止。"],
+        [3,"可靠",[["rely","v.","依赖；依靠"],["reliable","adj.","可靠的"],["reliability","n.","可靠性"],["reliably","adv.","可靠地"],["reliance","n.","依赖"]],"We need a reliable supplier.","我们需要一个可靠的供应商。"],
+        [3,"要求",[["require","v.","要求；需要"],["requirement","n.","要求；条件"],["required","adj.","必需的"],["requisite","adj.","必需的"]],"A passport is required for entry.","入境需要护照。"],
+        [3,"日程",[["schedule","n./v.","日程表；安排"],["scheduled","adj.","预定的"],["scheduling","n.","日程安排"],["reschedule","v.","改期"]],"The meeting is scheduled for 2 p.m.","会议定于下午两点。"],
+        [3,"安全",[["secure","adj./v.","安全的；确保"],["security","n.","安全；安保"],["securely","adv.","安全地"],["insecure","adj.","不安全的"]],"Please keep your password secure.","请妥善保管你的密码。"],
+        [3,"提交",[["submit","v.","提交"],["submission","n.","提交；呈交物"],["submitted","adj.","已提交的"],["submissive","adj.","顺从的"]],"Submit the form before the deadline.","请在截止日期前提交表格。"],
+        [3,"运输",[["transport","v./n.","运输"],["transportation","n.","交通运输"],["transporter","n.","运输车"],["transportable","adj.","可运输的"]],"Public transportation is convenient here.","这里的公共交通很方便。"],
+        [3,"满意",[["satisfy","v.","使满意；满足"],["satisfaction","n.","满意"],["satisfied","adj.","满意的"],["satisfactory","adj.","令人满意的"],["satisfying","adj.","令人满意的"]],"Customer satisfaction is our priority.","客户满意是我们的首要任务。"],
+        [3,"准确",[["accurate","adj.","准确的"],["accuracy","n.","准确性"],["accurately","adv.","准确地"],["inaccurate","adj.","不准确的"]],"Please provide accurate information.","请提供准确的信息。"],
+        [3,"福利",[["benefit","n./v.","好处；受益"],["beneficial","adj.","有益的"],["beneficiary","n.","受益人"],["employee benefits","n.","员工福利"]],"The job offers excellent benefits.","这份工作提供优厚的福利。"]
+      ];
+
+      var WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
+      var now = new Date();
+      var offset = 0;
+      var masked = false;
+
+      var TOTAL_WORDS = GROUPS.reduce(function (s, g) { return s + g[2].length; }, 0);
+      var STAGE_GROUPS = STAGES.map(function (_, si) {
+        return GROUPS.filter(function (g) { return g[0] === si; }).length;
+      });
+
+      /* ---- 本地记录（localStorage）+ 间隔重复 ----
+         learned[idx] = { first, last, due, step, status }
+         复习间隔 1、2、4、7、16 天，累计在背过后第 1、3、7、14、30 天轮回；
+         标记「不熟」重置间隔，次日再出现。 */
+      var STORE_KEY = "toeic-chain-progress-v1";
+      var INTERVALS = [1, 2, 4, 7, 16, 30];
+      var state = { marks: {}, days: [], learned: {} };
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function dateKey(d) {
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      }
+      var TODAY = dateKey(now);
+      function addDays(key, n) {
+        var p = key.split("-");
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + n);
+        return dateKey(d);
+      }
+      function diffDays(fromKey, toKey) {
+        var a = fromKey.split("-"), b = toKey.split("-");
+        return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+      }
+      function fmtKey(key) {
+        var p = key.split("-");
+        return Number(p[1]) + "月" + Number(p[2]) + "日";
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (saved && saved.marks && saved.days) {
+          state.marks = saved.marks;
+          state.days = saved.days;
+          state.learned = saved.learned || {};
+          // 旧记录只有标记、没有排期：补上次日复习
+          Object.keys(state.marks).forEach(function (k) {
+            if (!state.learned[k]) {
+              state.learned[k] = {
+                first: TODAY, last: TODAY, due: addDays(TODAY, 1),
+                step: state.marks[k] === "mastered" ? 1 : 0,
+                status: state.marks[k]
+              };
+            }
+          });
+        }
+      } catch (e) { /* 存储不可用时退回内存记录 */ }
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      function dueGroups() {
+        return Object.keys(state.learned)
+          .map(Number)
+          .filter(function (i) { return state.learned[i].due <= TODAY; })
+          .sort(function (a, b) {
+            var da = state.learned[a].due, db = state.learned[b].due;
+            return da < db ? -1 : da > db ? 1 : a - b;
+          });
+      }
+      function learnedIndices() {
+        return Object.keys(state.learned).map(Number).sort(function (a, b) { return a - b; });
+      }
+      // 今日新词 = 第一组还没背过的；漏看不跳过，按实际完成推进。
+      // 全部背完后，今日内容变为最早到期的复习组。
+      var ALL_LEARNED = learnedIndices().length >= GROUPS.length;
+      var todayIndex = (function () {
+        for (var i = 0; i < GROUPS.length; i++) {
+          if (!state.learned[i]) return i;
+        }
+        var due = dueGroups();
+        if (due.length) return due[0];
+        var all = learnedIndices();
+        all.sort(function (a, b) {
+          return state.learned[a].due < state.learned[b].due ? -1 : 1;
+        });
+        return all[0] || 0;
+      })();
+      function streakDays() {
+        var set = {};
+        state.days.forEach(function (k) { set[k] = true; });
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (!set[dateKey(d)]) d.setDate(d.getDate() - 1);
+        var n = 0;
+        while (set[dateKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+        return n;
+      }
+      function stats() {
+        var masteredGroups = 0, masteredWords = 0, shakyGroups = 0;
+        var stageMastered = [0, 0, 0, 0];
+        GROUPS.forEach(function (g, i) {
+          var m = state.marks[i];
+          if (m === "mastered") {
+            masteredGroups++;
+            masteredWords += g[2].length;
+            stageMastered[g[0]]++;
+          } else if (m === "shaky") {
+            shakyGroups++;
+          }
+        });
+        var currentStage = 3;
+        for (var si = 0; si < 4; si++) {
+          if (stageMastered[si] < STAGE_GROUPS[si]) { currentStage = si; break; }
+        }
+        return {
+          masteredGroups: masteredGroups,
+          masteredWords: masteredWords,
+          shakyGroups: shakyGroups,
+          stageMastered: stageMastered,
+          currentStage: currentStage,
+          streak: streakDays(),
+          dueCount: dueGroups().length,
+          learnedCount: learnedIndices().length
+        };
+      }
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function speak(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+      function currentIndex() {
+        return ((todayIndex + offset) % GROUPS.length + GROUPS.length) % GROUPS.length;
+      }
+      function stagePos(idx) {
+        var si = GROUPS[idx][0], pos = 0;
+        for (var i = 0; i <= idx; i++) if (GROUPS[i][0] === si) pos++;
+        return pos;
+      }
+
+      function renderOverview() {
+        var s = stats();
+        document.getElementById("statWords").innerHTML =
+          s.masteredWords + "<small> / " + TOTAL_WORDS + "</small>";
+        document.getElementById("statGroups").innerHTML =
+          s.masteredGroups + "<small> / " + GROUPS.length + "</small>";
+        document.getElementById("statStreak").innerHTML = s.streak + "<small> 天</small>";
+        document.getElementById("statDue").innerHTML = s.dueCount + "<small> 组</small>";
+        document.getElementById("planText").innerHTML = ALL_LEARNED
+          ? "80 组已全部背过 · 今日待复习 <strong>" + s.dueCount + " 组</strong>"
+          : "今日新词：第 " + (todayIndex + 1) + " 组「" + esc(GROUPS[todayIndex][2][0][0]) +
+            "」· 待复习 <strong>" + s.dueCount + " 组</strong>";
+        var cs = s.currentStage;
+        document.getElementById("stageNowName").textContent =
+          "当前阶段：" + STAGES[cs].name + "（" + STAGES[cs].target + "）";
+        document.getElementById("stageNowCount").textContent =
+          "已掌握 " + s.stageMastered[cs] + " / " + STAGE_GROUPS[cs] + " 组";
+        document.getElementById("stageNowBar").style.width =
+          Math.round(s.stageMastered[cs] / STAGE_GROUPS[cs] * 100) + "%";
+        // 路线图
+        var html = "";
+        STAGES.forEach(function (st, si) {
+          var pct = Math.round(s.stageMastered[si] / STAGE_GROUPS[si] * 100);
+          html += '<button class="stage-row" type="button" data-stage="' + si + '">' +
+            '<span class="row-top"><span class="s-name">' + esc(st.name) +
+            (si === cs ? '<span class="now">进行中</span>' : "") + "</span>" +
+            '<span class="s-meta">' + esc(st.target) + " · " + s.stageMastered[si] + "/" + STAGE_GROUPS[si] + " 组</span></span>" +
+            '<span class="bar" style="display:block"><div style="width:' + pct + '%"></div></span>' +
+            "</button>";
+        });
+        var list = document.getElementById("stageList");
+        list.innerHTML = html;
+        list.querySelectorAll(".stage-row").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var si = Number(btn.getAttribute("data-stage"));
+            var first = GROUPS.findIndex(function (g) { return g[0] === si; });
+            offset = first - todayIndex;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+        renderReview();
+      }
+
+      function jumpTo(idx) {
+        offset = idx - todayIndex;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function reviewRow(idx, mode) {
+        var g = GROUPS[idx];
+        var rec = state.learned[idx];
+        var pill, sub;
+        if (mode === "due") {
+          var late = diffDays(rec.due, TODAY);
+          pill = '<span class="pill due">' + (late > 0 ? "逾期 " + late + " 天" : "今天到期") + "</span>";
+          sub = STAGES[g[0]].short + " · " + (rec.status === "shaky" ? "不熟" : "已掌握") +
+            " · " + fmtKey(rec.first) + " 背过";
+        } else {
+          pill = rec.status === "shaky"
+            ? '<span class="pill shaky">不熟</span>'
+            : '<span class="pill done">已掌握</span>';
+          sub = STAGES[g[0]].short + " · " + fmtKey(rec.first) + " 背过 · " +
+            (rec.due <= TODAY ? "待复习" : fmtKey(rec.due) + " 复习");
+        }
+        return '<button class="review-row" type="button" data-idx="' + idx + '">' +
+          '<span class="r-main"><span class="r-title">第 ' + (idx + 1) + " 组 · " + esc(g[1]) +
+          ' <span class="r-word">' + esc(g[2][0][0]) + "</span></span>" +
+          '<span class="r-sub" style="display:block">' + sub + "</span></span>" +
+          pill + "</button>";
+      }
+      function renderReview() {
+        var due = dueGroups();
+        document.getElementById("dueCount").textContent =
+          due.length ? "今日待复习 " + due.length + " 组" : "今日无待复习";
+        document.getElementById("dueList").innerHTML = due.length
+          ? due.map(function (i) { return reviewRow(i, "due"); }).join("")
+          : '<div class="empty">' + (learnedIndices().length
+              ? "今天没有到期的复习组，背完今日新词后明天会轮回出现。"
+              : "还没有背过的组。先看今日新词，标记「已掌握」或「还不熟」后，这里会出现复习队列。") + "</div>";
+        var learned = learnedIndices();
+        document.getElementById("allSummary").textContent =
+          "查看全部背过的组（" + learned.length + " / " + GROUPS.length + "）";
+        document.getElementById("learnedList").innerHTML = learned.length
+          ? learned.map(function (i) { return reviewRow(i, "all"); }).join("")
+          : '<div class="empty">还没有背过的组。</div>';
+        document.querySelectorAll(".review-row").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            jumpTo(Number(btn.getAttribute("data-idx")));
+          });
+        });
+      }
+
+      function render() {
+        var idx = currentIndex();
+        var g = GROUPS[idx];
+        var st = STAGES[g[0]];
+        document.getElementById("stageChip").textContent =
+          st.name + " · " + st.target;
+        document.getElementById("themeChip").textContent = g[1];
+        document.getElementById("progressLabel").textContent =
+          (offset === 0 ? (ALL_LEARNED ? "今日复习 · " : "今日新词 · ") : "") +
+          "第 " + (idx + 1) + " / " + GROUPS.length + " 组";
+        var html = "";
+        g[2].forEach(function (w) {
+          html += '<li><span class="word" data-word="' + esc(w[0]) + '">' + esc(w[0]) + '</span>' +
+                  '<span class="pos">' + esc(w[1]) + '</span>' +
+                  '<span class="meaning">' + esc(w[2]) + '</span></li>';
+        });
+        var chain = document.getElementById("chain");
+        chain.innerHTML = html;
+        chain.classList.toggle("masked", masked);
+        document.getElementById("exampleEn").textContent = g[3];
+        document.getElementById("exampleZh").textContent = g[4];
+        document.getElementById("todayBtn").disabled = offset === 0;
+        // 标记状态与复习排期
+        var rec = state.learned[idx];
+        var mark = rec ? rec.status : null;
+        var statusChip = document.getElementById("statusChip");
+        if (rec) {
+          statusChip.hidden = false;
+          statusChip.className = "chip " + (mark === "mastered" ? "done" : "shaky");
+          statusChip.textContent = (mark === "mastered" ? "已掌握" : "不熟") + " · " +
+            (rec.due <= TODAY && rec.last < TODAY ? "今天待复习" : fmtKey(rec.due) + " 复习");
+        } else {
+          statusChip.hidden = true;
+        }
+        var mb = document.getElementById("masteredBtn");
+        var sb = document.getElementById("shakyBtn");
+        mb.classList.toggle("on", mark === "mastered");
+        sb.classList.toggle("on", mark === "shaky");
+        mb.setAttribute("aria-pressed", mark === "mastered" ? "true" : "false");
+        sb.setAttribute("aria-pressed", mark === "shaky" ? "true" : "false");
+        if (rec && rec.last < TODAY && rec.due <= TODAY) {
+          mb.textContent = "复习完成，已掌握";
+          sb.textContent = "还是不熟，明天再练";
+        } else if (rec && rec.last === TODAY) {
+          mb.textContent = mark === "mastered" ? "已掌握 · 明天复习" : "改成已掌握";
+          sb.textContent = mark === "shaky" ? "不熟 · 明天再练" : "改成还不熟";
+        } else {
+          mb.textContent = "已掌握这组";
+          sb.textContent = "还不熟，继续练";
+        }
+        chain.querySelectorAll("li").forEach(function (li) {
+          li.addEventListener("click", function () { li.classList.add("revealed"); });
+        });
+        chain.querySelectorAll(".word").forEach(function (el) {
+          el.addEventListener("click", function () { speak(el.getAttribute("data-word")); });
+        });
+        renderOverview();
+      }
+
+      function renderWidget() {
+        var g = GROUPS[todayIndex];
+        var st = STAGES[g[0]];
+        var s = stats();
+        document.getElementById("wStage").textContent =
+          st.short + " " + stagePos(todayIndex) + "/" + STAGE_GROUPS[g[0]] + " · 目标750";
+        var html = "";
+        g[2].forEach(function (w) {
+          html += '<li><span class="w-word">' + esc(w[0]) + '</span>' +
+                  '<span class="w-pos">' + esc(w[1]) + '</span>' +
+                  '<span class="w-meaning">' + esc(w[2]) + '</span></li>';
+        });
+        document.getElementById("wChain").innerHTML = html;
+        document.getElementById("wExample").innerHTML =
+          '<span class="en">' + esc(g[3]) + '</span><br>' + esc(g[4]);
+        var size = document.documentElement.dataset.hatchSize;
+        var lab;
+        if (size === "medium") {
+          lab = (s.dueCount > 0
+            ? "待复习 <strong>" + s.dueCount + " 组</strong>"
+            : "无待复习") + " · 已掌握 " + s.masteredWords + " 词";
+        } else if (size === "large") {
+          lab = (s.dueCount > 0
+            ? "待复习 <strong>" + s.dueCount + " 组</strong>"
+            : "今日无待复习") +
+            " · 已掌握 <strong>" + s.masteredWords + "/" + TOTAL_WORDS + "</strong> 词" +
+            (s.streak > 0 ? " · 连续 " + s.streak + " 天" : "");
+        } else {
+          lab = s.dueCount > 0
+            ? "待复习 <strong>" + s.dueCount + " 组</strong> · 目标750"
+            : "无待复习 · 目标750";
+        }
+        document.getElementById("wProgressLab").innerHTML = lab;
+        document.getElementById("wProgressBar").style.width =
+          Math.round(s.masteredWords / TOTAL_WORDS * 100) + "%";
+      }
+
+      function setMark(kind) {
+        var idx = currentIndex();
+        var rec = state.learned[idx];
+        if (rec && rec.status === kind && rec.last === TODAY) return; // 今天已标记，不重复排期
+        if (!rec) {
+          rec = { first: TODAY, last: TODAY, due: TODAY, step: 0, status: kind };
+          state.learned[idx] = rec;
+        }
+        rec.status = kind;
+        rec.last = TODAY;
+        if (kind === "shaky") {
+          rec.step = 0;
+          rec.due = addDays(TODAY, 1); // 不熟：次日再出现
+        } else {
+          var interval = INTERVALS[Math.min(rec.step, INTERVALS.length - 1)];
+          rec.due = addDays(TODAY, interval); // 1、3、7、14、30 天轮回
+          rec.step++;
+        }
+        state.marks[idx] = kind;
+        if (state.days.indexOf(TODAY) === -1) state.days.push(TODAY);
+        saveState();
+        render();
+        renderWidget();
+      }
+
+      document.getElementById("dateLabel").textContent =
+        (now.getMonth() + 1) + "月" + now.getDate() + "日 " + WEEK[now.getDay()];
+      document.getElementById("prevBtn").addEventListener("click", function () { offset--; render(); });
+      document.getElementById("nextBtn").addEventListener("click", function () { offset++; render(); });
+      document.getElementById("todayBtn").addEventListener("click", function () { offset = 0; render(); });
+      document.getElementById("masteredBtn").addEventListener("click", function () { setMark("mastered"); });
+      document.getElementById("shakyBtn").addEventListener("click", function () { setMark("shaky"); });
+      document.getElementById("maskBtn").addEventListener("click", function () {
+        masked = !masked;
+        this.classList.toggle("on", masked);
+        this.textContent = masked ? "显示释义" : "遮住释义自测";
+        render();
+      });
+      document.getElementById("speakBtn").addEventListener("click", function () {
+        var g = GROUPS[currentIndex()];
+        speak(g[2].map(function (w) { return w[0]; }).join(". ") + ". " + g[3]);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { offset--; render(); }
+        if (e.key === "ArrowRight") { offset++; render(); }
+      });
+
+      render();
+      renderWidget();
+    </script>
+  </body>
+</html>
