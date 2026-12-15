@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>资工3A课表</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:light}
+  body{
+    margin:0;color:#3d2c14;
+    font-family:ui-rounded,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background-color:#fff3d3;
+    background-image:radial-gradient(#ecd9a8 1.6px,transparent 1.7px);
+    background-size:26px 26px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  .app{max-width:980px;margin:0 auto;padding:26px 18px 44px}
+  /* ---------- header ---------- */
+  .head{display:flex;align-items:center;gap:16px;padding:4px 6px 20px}
+  .head .frog{width:92px;height:92px;flex:0 0 auto;filter:drop-shadow(0 8px 14px rgba(190,140,20,.25))}
+  .pill{display:inline-block;background:#e3f0d8;border:1.5px solid #a9c98e;color:#3e7a2e;
+    font-weight:700;font-size:14px;padding:5px 16px;border-radius:999px;letter-spacing:.02em}
+  h1{margin:8px 0 4px;font-size:clamp(34px,7vw,52px);font-weight:900;letter-spacing:.01em;line-height:1.12}
+  h1 .hl{background:linear-gradient(transparent 58%,#ffd94d 58%,#ffd94d 92%,transparent 92%);padding:0 2px}
+  .sub{margin:0;font-size:clamp(14px,3.4vw,18px);color:#7a6238;font-weight:600}
+  .sub b{color:#3e7a2e}
+  /* ---------- today card ---------- */
+  .today{position:relative;overflow:hidden;border-radius:30px;padding:24px 24px 20px;
+    background:linear-gradient(105deg,#ffc93c 0%,#f5d94e 42%,#cfe08a 78%,#b7dd9b 100%);
+    box-shadow:0 14px 30px rgba(196,150,30,.28);border:2px solid #f2cf6b}
+  .today::after{content:"";position:absolute;right:-70px;bottom:-110px;width:280px;height:280px;
+    border-radius:50%;background:rgba(255,255,255,.22)}
+  .today h2{margin:0;font-size:clamp(24px,5.6vw,34px);font-weight:900;position:relative;z-index:1}
+  .today .frog{position:absolute;right:18px;top:52px;width:74px;height:74px;z-index:1}
+  .status{display:inline-block;margin:14px 0 16px;background:#2f7d32;color:#fff;font-weight:800;
+    font-size:15px;padding:8px 18px;border-radius:999px;position:relative;z-index:1;max-width:calc(100% - 84px)}
+  .trow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid rgba(255,255,255,.65);
+    background:rgba(255,250,230,.55);border-radius:20px;padding:13px 16px;margin:0 0 10px;position:relative;z-index:1;min-height:52px}
+  .trow .dot{width:18px;height:18px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+  .trow .time{font-weight:900;font-size:clamp(15px,4vw,19px);white-space:nowrap}
+  .trow .name{font-weight:900;font-size:clamp(15px,4vw,19px)}
+  .trow .room{color:#6d5626;font-weight:600;font-size:14px}
+  .trow .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+  .trow.now{border-color:#e53935;border-width:3px;background:rgba(255,252,238,.92)}
+  .trow.done{opacity:.55}
+  .badge-now{background:#e53935;color:#fff;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .empty-today{position:relative;z-index:1;background:rgba(255,250,230,.55);border:2px solid rgba(255,255,255,.65);
+    border-radius:20px;padding:16px;font-weight:700;color:#6d5626;margin-bottom:10px}
+  .prog-line{display:flex;justify-content:space-between;align-items:baseline;position:relative;z-index:1;
+    font-weight:800;font-size:15px;margin-top:8px}
+  .bar{height:14px;border-radius:999px;background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.8);
+    overflow:hidden;position:relative;z-index:1;margin-top:7px}
+  .bar i{display:block;height:100%;border-radius:999px;
+    background:repeating-linear-gradient(45deg,#43a047 0 14px,#388e3c 14px 28px);transition:width .6s ease}
+  /* ---------- week switch ---------- */
+  .weekbar{display:flex;align-items:center;gap:12px;margin:26px 0 10px}
+  .navbtn{width:52px;height:52px;flex:0 0 auto;border-radius:50%;border:2px solid #ecd9a8;background:#fffaf0;
+    font-size:24px;font-weight:900;color:#3e7a2e;box-shadow:0 4px 12px rgba(190,150,60,.18);
+    display:flex;align-items:center;justify-content:center}
+  .navbtn:disabled{opacity:.35;cursor:default}
+  .weekselect{flex:1;position:relative}
+  .weekselect select{width:100%;height:52px;border-radius:999px;border:2px solid #ecd9a8;background:#fffaf0;
+    font:inherit;font-weight:900;font-size:clamp(14px,3.8vw,19px);color:#3d2c14;padding:0 38px 0 18px;
+    appearance:none;-webkit-appearance:none;box-shadow:0 4px 12px rgba(190,150,60,.15);cursor:pointer}
+  .weekselect::after{content:"⇅";position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    font-weight:900;color:#3d2c14;pointer-events:none}
+  .semprog{display:flex;align-items:center;gap:14px;font-weight:700;color:#7a6238;font-size:15px;padding:2px 4px}
+  .semprog .bar{flex:1;margin:0;background:#f3e3b8;border-color:#ecd9a8}
+  .semprog .bar i{background:linear-gradient(90deg,#f2b93b,#43a047)}
+  .weeknote{margin:8px 4px 0;color:#3e7a2e;font-weight:800;font-size:14px;min-height:20px}
+  /* ---------- grid ---------- */
+  .gridwrap{background:#fffaf0;border:2px solid #f0dcab;border-radius:28px;padding:16px 12px 12px;
+    margin-top:12px;box-shadow:0 10px 24px rgba(196,160,60,.16)}
+  .grid{position:relative;display:grid;grid-template-columns:46px repeat(5,1fr);gap:6px}
+  .dayhead{text-align:center;background:#fdf0cd;border-radius:16px;padding:9px 2px;font-weight:900;font-size:16px}
+  .dayhead span{display:block;font-size:13px;color:#8a6f3c;font-weight:700;margin-top:1px}
+  .dayhead.todaycol{background:linear-gradient(120deg,#f6c945,#b9cf6d);color:#3d2c14}
+  .dayhead.todaycol span{color:#5c4a1e}
+  .plabel{background:#fdf0cd;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .plabel b{color:#2f7d32;font-size:17px}
+  .plabel span{font-size:11.5px;color:#8a6f3c;font-weight:700}
+  .cell{background-color:#fdf6e0;border-radius:16px;
+    background-image:radial-gradient(#eedcae 1.4px,transparent 1.5px);background-size:18px 18px}
+  .course{border:2px solid;border-radius:16px;padding:10px 8px 8px;text-align:left;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;gap:3px;min-height:44px;width:100%}
+  .course::before{content:"";position:absolute;top:0;left:14%;right:14%;height:6px;border-radius:0 0 8px 8px;background:var(--acc)}
+  .course .cname{font-weight:900;font-size:14.5px;line-height:1.3;word-break:break-all}
+  .course .croom{font-size:12px;font-weight:700;color:#6d5626}
+  .course .cteacher{font-size:11.5px;color:#97804f;font-weight:600}
+  .course.now{border-color:#e53935!important;border-width:3px;box-shadow:0 0 0 2px rgba(229,57,53,.25)}
+  .course .badge-now{align-self:flex-start;margin-bottom:2px}
+  .lunch{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:#2f7d32;font-weight:900;font-size:14.5px;padding:4px 2px}
+  .lunch::before,.lunch::after{content:"";flex:1;border-top:3px dashed #a9c98e}
+  .nowline{position:absolute;left:0;right:0;height:3px;background:#e53935;border-radius:2px;z-index:5;pointer-events:none}
+  .nowline em{position:absolute;left:0;top:-13px;background:#e53935;color:#fff;font-style:normal;font-weight:900;
+    font-size:12px;padding:3px 9px;border-radius:999px}
+  .hint{text-align:center;color:#97804f;font-weight:700;font-size:14px;margin:14px 6px 4px}
+  /* ---------- course list ---------- */
+  .listhead{margin:34px 4px 6px;font-size:clamp(24px,5.6vw,32px);font-weight:900}
+  .listsub{margin:0 4px 18px;color:#7a6238;font-weight:600;font-size:15px}
+  .card{display:flex;gap:16px;width:100%;text-align:left;border:2px solid;border-radius:26px;
+    padding:20px 22px;margin:0 0 14px;min-height:52px}
+  .card .cdot{width:26px;height:26px;border-radius:9px;flex:0 0 auto;margin-top:4px;box-shadow:0 5px 10px rgba(0,0,0,.18)}
+  .card h3{margin:0;font-size:clamp(18px,4.8vw,23px);font-weight:900;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tag{font-size:12.5px;font-weight:900;padding:3px 12px;border-radius:999px;border:1.5px solid;background:rgba(255,255,255,.55)}
+  .card p{margin:7px 0 0;color:#6d5626;font-weight:600;font-size:15px;line-height:1.55}
+  .foot{margin:26px 6px 0;color:#97804f;font-size:14px;line-height:1.7;font-weight:600}
+  /* ---------- modal ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(61,44,20,.45);z-index:50;display:none;
+    align-items:flex-end;justify-content:center;padding:0}
+  .overlay.open{display:flex}
+  .sheet{background:#fffaf0;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:26px 26px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:88vh;overflow:auto;position:relative}
+  .sheet .frog{width:64px;height:64px;position:absolute;right:20px;top:16px}
+  .sheet h3{margin:0 70px 4px 0;font-size:25px;font-weight:900;line-height:1.3}
+  .sheet .rows{margin-top:18px;border-top:2px dashed #ecd9a8}
+  .sheet .r{display:flex;gap:16px;padding:13px 2px;border-bottom:2px dashed #ecd9a8;font-size:16px}
+  .sheet .r b{flex:0 0 76px;color:#97804f}
+  .sheet .r span{font-weight:700}
+  .closebtn{margin-top:22px;width:100%;height:52px;border:none;border-radius:999px;background:#2f7d32;
+    color:#fff;font-weight:900;font-size:17px}
+  @media(min-width:700px){
+    .overlay{align-items:center;padding:24px}
+    .sheet{border-radius:28px}
+    .course .cname{font-size:17px}
+    .course .croom{font-size:13px}
+    .grid{grid-template-columns:64px repeat(5,1fr);gap:8px}
+    .head .frog{width:116px;height:116px}
+    .today .frog{width:96px;height:96px;top:44px}
+  }
+  @media(max-width:420px){
+    .app{padding:18px 12px 40px}
+    .head .frog{width:72px;height:72px}
+    .grid{grid-template-columns:38px repeat(5,1fr);gap:4px}
+    .course{padding:9px 5px 6px}
+    .course .cname{font-size:12.5px}
+    .course .croom{font-size:10.5px}
+    .course .cteacher{display:none}
+    .dayhead{font-size:14px}
+    .today{padding:20px 16px 16px}
+    .card{padding:17px 16px}
+  }
+  /* frog animation: gentle sway, sprout wiggle, blinking */
+  .frog .sway{transform-origin:50% 88%;animation:sway 3.2s ease-in-out infinite}
+  .frog .sprout{transform-box:fill-box;transform-origin:50% 100%;animation:wiggle 3.2s ease-in-out infinite}
+  .frog .lid{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+  @keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+  @keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+  @media(prefers-reduced-motion:reduce){.frog *{animation:none!important}.bar i{transition:none}}
+  /* ---------- widget ---------- */
+  .widget{display:none}
+  html[data-hatch-view="widget"] body{background:transparent;background-image:none;padding:0}
+  html[data-hatch-view="widget"] .app{display:none}
+  html[data-hatch-view="widget"] .widget{display:flex;flex-direction:column;height:100vh;height:100dvh;
+    padding:16px 12px 12px;color:#3d2c14;overflow:hidden}
+  .w-head{display:flex;align-items:center;gap:10px}
+  .w-head .frog{width:52px;height:52px;flex:0 0 auto}
+  .w-title{font-weight:900;font-size:16px;line-height:1.25}
+  .w-sub{color:#3e7a2e;font-weight:800;font-size:12px}
+  .w-list{margin-top:10px;display:flex;flex-direction:column;gap:7px;min-height:0}
+  .w-row{display:flex;align-items:center;gap:9px;background:rgba(255,250,240,.85);border:1.5px solid #ecd9a8;
+    border-radius:14px;padding:8px 11px;font-size:13px}
+  .w-row .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+  .w-row b{white-space:nowrap}
+  .w-row .wn{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .w-row .wr{margin-left:auto;color:#8a6f3c;font-weight:700;white-space:nowrap;font-size:12px}
+  .w-row.now{border-color:#e53935;border-width:2.5px}
+  .w-row.done{opacity:.5}
+  .w-big{font-size:30px;line-height:34px;font-weight:600;margin-top:6px}
+  .w-note{font-size:13px;line-height:18px;color:#7a6238;font-weight:700}
+  html[data-hatch-size="small"] .w-list,html[data-hatch-size="watch"] .w-list,
+  html[data-hatch-size="watch_round"] .w-list{display:none}
+  html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{
+    background:#fff3d3;align-items:center;text-align:center;justify-content:center}
+  html[data-hatch-size="watch_round"] .widget{padding:26px}
+  html[data-hatch-size="large"] .w-head .frog{width:72px;height:72px}
+  html[data-hatch-size="large"] .w-title{font-size:19px}
+  html[data-hatch-size="large"] .w-row{font-size:14.5px;padding:11px 13px}
+  /* medium: head + today's rows only, compact enough for 168px height */
+  html[data-hatch-size="medium"] .w-big,html[data-hatch-size="medium"] .w-note{display:none}
+  html[data-hatch-size="medium"] .w-head .frog{width:42px;height:42px}
+  html[data-hatch-size="medium"] .w-list{margin-top:8px;gap:6px}
+  html[data-hatch-size="medium"] .w-row{padding:7px 11px}
+  /* widget on the host's dark surface */
+  @media(prefers-color-scheme:dark){
+    html[data-hatch-view="widget"] .widget{color:#fff6dd}
+    html[data-hatch-view="widget"] .w-sub{color:#a5d68f}
+    html[data-hatch-view="widget"] .w-note{color:#ecdcb2}
+    html[data-hatch-view="widget"] .w-row{background:rgba(255,248,225,.94);color:#3d2c14}
+    html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{color:#3d2c14}
+    html[data-hatch-size="watch"] .w-sub,html[data-hatch-size="watch_round"] .w-sub{color:#3e7a2e}
+    html[data-hatch-size="watch"] .w-note,html[data-hatch-size="watch_round"] .w-note{color:#7a6238}
+  }
+</style>
+</head>
+<body>
+
+<section class="widget" id="widget" aria-label="今日课表小组件"></section>
+
+<main class="app">
+  <header class="head">
+    <div class="frog" data-frog role="img" aria-label="头顶小芽的黄色小青蛙"></div>
+    <div>
+      <span class="pill">长荣大学 · 资讯工程学系</span>
+      <h1>资工3A<span class="hl">课表</span></h1>
+      <p class="sub" id="headSub">115学年度第一学期</p>
+    </div>
+  </header>
+
+  <section class="today" id="todayCard" aria-label="今天的课"></section>
+
+  <div class="weekbar">
+    <button class="navbtn" id="prevWeek" aria-label="上一周">‹</button>
+    <div class="weekselect">
+      <select id="weekSelect" aria-label="选择周次"></select>
+    </div>
+    <button class="navbtn" id="nextWeek" aria-label="下一周">›</button>
+  </div>
+  <div class="semprog">
+    <span id="semProgL">第 – 周</span>
+    <div class="bar"><i id="semProgBar" style="width:0%"></i></div>
+    <span>共 18 周</span>
+  </div>
+  <p class="weeknote" id="weekNote"></p>
+
+  <section class="gridwrap" id="gridWrap" aria-label="一周课表">
+    <div class="grid" id="grid"></div>
+    <p class="hint">点任意课程看老师与教室 · 左右滑动可切换周次</p>
+  </section>
+
+  <h2 class="listhead">本学期课程一览</h2>
+  <p class="listsub">共 9 门课 · 24 学分；点任意一门看详情。</p>
+  <section id="courseList" aria-label="本学期课程一览"></section>
+
+  <p class="foot">数据来自长荣大学选课清单与课程大纲（115学年度第一学期，2026-09-14 开学，共 18 周；期末考周 12/28–1/3，弹性学习周 1/4–1/15）。「問題解決跨校松」为集中营队 / 跨校课程，无固定节次与教室。</p>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ===== 小黄青蛙：圆滚滚黄色身体、头顶小芽、粉腮红、奶油色肚皮 ===== */
+  var FROG =
+  '<svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">' +
+    '<g class="sway">' +
+      /* tiny feet peeking out at the bottom sides */
+      '<ellipse cx="50" cy="182" rx="17" ry="8.5" fill="#f7c948" stroke="#eda93a" stroke-width="3.5"/>' +
+      '<ellipse cx="150" cy="182" rx="17" ry="8.5" fill="#f7c948" stroke="#eda93a" stroke-width="3.5"/>' +
+      /* eye bumps, then the round body over them */
+      '<circle cx="67" cy="60" r="26" fill="#ffd94d" stroke="#eda93a" stroke-width="4"/>' +
+      '<circle cx="133" cy="60" r="26" fill="#ffd94d" stroke="#eda93a" stroke-width="4"/>' +
+      '<ellipse cx="100" cy="124" rx="74" ry="62" fill="#ffd94d" stroke="#eda93a" stroke-width="4"/>' +
+      /* sprout with two leaves on top */
+      '<g class="sprout">' +
+        '<path d="M100 44 Q100 30 100 20" fill="none" stroke="#43a047" stroke-width="5" stroke-linecap="round"/>' +
+        '<ellipse cx="85" cy="16" rx="15" ry="8" fill="#43a047" transform="rotate(-28 85 16)"/>' +
+        '<ellipse cx="116" cy="13" rx="15" ry="8" fill="#57b34e" transform="rotate(24 116 13)"/>' +
+      '</g>' +
+      /* big round eyes */
+      '<g class="lid"><circle cx="67" cy="60" r="15.5" fill="#fff"/><circle cx="67" cy="62" r="7.6" fill="#3d2c14"/><circle cx="70" cy="58" r="2.7" fill="#fff"/></g>' +
+      '<g class="lid"><circle cx="133" cy="60" r="15.5" fill="#fff"/><circle cx="133" cy="62" r="7.6" fill="#3d2c14"/><circle cx="136" cy="58" r="2.7" fill="#fff"/></g>' +
+      /* pink blush + small smile */
+      '<ellipse cx="47" cy="112" rx="11.5" ry="7" fill="#ffb3a0" opacity=".9"/>' +
+      '<ellipse cx="153" cy="112" rx="11.5" ry="7" fill="#ffb3a0" opacity=".9"/>' +
+      '<path d="M87 103 Q100 114 113 103" fill="none" stroke="#8a5a1e" stroke-width="4.5" stroke-linecap="round"/>' +
+      /* cream belly */
+      '<ellipse cx="100" cy="150" rx="38" ry="30" fill="#fff3cf"/>' +
+    '</g></svg>';
+  function paintFrogs(root){
+    (root||document).querySelectorAll("[data-frog]").forEach(function(el){ el.innerHTML = FROG; });
+  }
+
+  /* ===== data ===== */
+  var START = new Date(2026, 8, 14);           /* 2026-09-14 周一 = 第1周 */
+  var END   = new Date(2027, 0, 15);           /* 弹性学习周结束 */
+  var WEEKS = 18;
+  var PERIODS = { /* 节次: [开始, 结束] */
+    2:["09:10","10:00"], 3:["10:10","11:00"], 4:["11:10","12:00"],
+    6:["13:20","14:10"], 7:["14:20","15:10"], 8:["15:20","16:10"]
+  };
+  var ROWS = [2,3,4,"lunch",6,7,8];
+  var COURSES = [
+    {id:"ml",   name:"機器學習", day:1, from:2, to:4, type:"选修", credits:3, teacher:"楊珮菁", room:"L20102",
+     bg:"#e9e2fb", bd:"#b7a6ea", tx:"#5b3ea8", acc:"#7c5cd6"},
+    {id:"os",   name:"作業系統", day:1, from:6, to:8, type:"必修", credits:3, teacher:"王献章", room:"T20401",
+     bg:"#ddebfb", bd:"#9dbfe8", tx:"#2456a6", acc:"#3b82c4"},
+    {id:"sp",   name:"系統程式", day:2, from:2, to:4, type:"必修", credits:3, teacher:"林清峰", room:"L20103",
+     bg:"#d8f2ee", bd:"#8fd0c4", tx:"#14705f", acc:"#1d9e8a"},
+    {id:"ocean",name:"海洋環境與生態保育（惜物）", short:"海洋環境與生態保育", day:2, from:6, to:7, type:"选修", credits:2, teacher:"謝議霆", room:"T20304",
+     bg:"#e0f3d9", bd:"#a3d18f", tx:"#2f7d32", acc:"#43a047"},
+    {id:"db",   name:"資料庫系統", day:3, from:2, to:4, type:"必修", credits:3, teacher:"李素玲", room:"L20102",
+     bg:"#fdeeda", bd:"#f0bc7e", tx:"#b05e0a", acc:"#e8890c"},
+    {id:"def",  name:"全民國防教育軍事訓練-防衛動員", short:"全民國防教育", day:4, from:3, to:4, type:"选修", credits:1, teacher:"洪進榮", room:"T20115",
+     bg:"#f1ecd4", bd:"#cfc184", tx:"#77661c", acc:"#a8932e"},
+    {id:"dv",   name:"資料視覺化應用", day:5, from:2, to:4, type:"选修", credits:3, teacher:"林清峰", room:"T20401",
+     bg:"#fde3ee", bd:"#efa8c6", tx:"#b03060", acc:"#d94f83"},
+    {id:"im",   name:"互動多媒體", day:5, from:6, to:8, type:"选修", credits:3, teacher:"陳竹正", room:"T20401",
+     bg:"#fde4dc", bd:"#f2ab93", tx:"#b23c17", acc:"#e05e2b"},
+    {id:"camp", name:"問題解決跨校松", day:null, from:null, to:null, type:"选修", credits:3, teacher:"林文德", room:null,
+     bg:"#e6e9f5", bd:"#aab3d6", tx:"#3d4a80", acc:"#5a6ab0"}
+  ];
+  var DAYNAMES = ["周日","周一","周二","周三","周四","周五","周六"];
+
+  /* ===== date helpers ===== */
+  function midnight(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d,n){ var x = midnight(d); x.setDate(x.getDate()+n); return x; }
+  function weekOf(d){
+    var diff = Math.floor((midnight(d) - START) / 86400000);
+    return Math.floor(diff/7) + 1;
+  }
+  function mondayOfWeek(w){ return addDays(START, (w-1)*7); }
+  function fmtMD(d){ return (d.getMonth()+1) + "/" + d.getDate(); }
+  function mins(hm){ var p = hm.split(":"); return (+p[0])*60 + (+p[1]); }
+  function courseTime(c){ return PERIODS[c.from][0] + "–" + PERIODS[c.to][1]; }
+  function scheduleText(c){
+    if(!c.day) return "无固定节次（集中营队 / 跨校）";
+    return DAYNAMES[c.day] + " " + c.from + "–" + c.to + " 节 · " + courseTime(c);
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
+
+  var now = new Date();
+  var curWeekRaw = weekOf(now);
+  var inSemester = midnight(now) >= START && midnight(now) <= END;
+  var curWeek = Math.min(WEEKS, Math.max(1, curWeekRaw));
+  var viewedWeek = curWeek;
+
+  function todayCourses(){
+    if(!inSemester) return [];
+    var dow = now.getDay();
+    return COURSES.filter(function(c){ return c.day === dow; })
+      .sort(function(a,b){ return a.from - b.from; });
+  }
+  function stateOf(c){ /* done / now / later, for today */
+    var t = now.getHours()*60 + now.getMinutes();
+    if(t >= mins(PERIODS[c.to][1])) return "done";
+    if(t >= mins(PERIODS[c.from][0])) return "now";
+    return "later";
+  }
+  function statusText(list){
+    var wk = inSemester ? "第 " + curWeekRaw + " 周" : (midnight(now) < START ? "还没开学" : "学期已结束");
+    if(!inSemester) return wk + " · 9/14 开学，共 18 周";
+    if(!list.length) return wk + " · 今天没课，小青蛙陪你晃";
+    var cur = list.filter(function(c){ return stateOf(c)==="now"; })[0];
+    if(cur) return wk + " · 正在上课 · " + PERIODS[cur.to][1] + " 下课";
+    var next = list.filter(function(c){ return stateOf(c)==="later"; })[0];
+    if(next) return wk + " · 下一节 " + PERIODS[next.from][0] + " " + (next.short||next.name);
+    return wk + " · 今天的课都上完了";
+  }
+
+  /* ===== header + today card ===== */
+  function renderToday(){
+    document.getElementById("headSub").innerHTML =
+      "115学年度第一学期 · " + (inSemester
+        ? "<b>现在是第 " + curWeekRaw + " 周</b>"
+        : (midnight(now) < START ? "<b>9/14 开学</b>" : "<b>学期已结束</b>"));
+    var list = todayCourses();
+    var done = list.filter(function(c){ return stateOf(c)==="done"; }).length;
+    var pct = 0;
+    if(list.length){
+      var t = now.getHours()*60 + now.getMinutes() + now.getSeconds()/60;
+      var s = mins(PERIODS[list[0].from][0]), e = mins(PERIODS[list[list.length-1].to][1]);
+      pct = Math.round(Math.min(100, Math.max(0, (t - s) / (e - s) * 100)));
+    }
+    var rows = list.map(function(c){
+      var st = stateOf(c);
+      return '<button class="trow ' + st + '" data-course="' + c.id + '">' +
+        '<span class="dot" style="background:' + c.acc + '"></span>' +
+        '<span class="meta"><span class="time">' + courseTime(c) + '</span>' +
+        '<span class="name">' + esc(c.name) + '</span>' +
+        (st==="now" ? '<span class="badge-now">上课中</span>' : '') +
+        '<span class="room">' + esc(c.room) + ' · ' + esc(c.teacher) + '</span></span></button>';
+    }).join("");
+    if(!rows){
+      rows = '<div class="empty-today">' + (inSemester
+        ? "今天没有课。下一堂课见，小青蛙先晃一会儿。"
+        : "现在不在学期里，课表先收好，开学再打开。") + '</div>';
+    }
+    document.getElementById("todayCard").innerHTML =
+      '<h2>今天 · ' + DAYNAMES[now.getDay()] + ' ' + (now.getMonth()+1) + '月' + now.getDate() + '日</h2>' +
+      '<span class="status">' + esc(statusText(list)) + '</span>' +
+      '<div class="frog" data-frog aria-hidden="true"></div>' + rows +
+      '<div class="prog-line"><span>今日进度 · 已上完 ' + done + ' / ' + list.length + ' 节</span><span>' + pct + '%</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+    paintFrogs(document.getElementById("todayCard"));
+    bindCourseButtons(document.getElementById("todayCard"));
+  }
+
+  /* ===== week switch + grid ===== */
+  function weekLabel(w){
+    var mon = mondayOfWeek(w), fri = addDays(mon, 4);
+    return "第" + w + "周 · " + fmtMD(mon) + "–" + fmtMD(fri) +
+      (w === curWeekRaw && inSemester ? " 本周" : "");
+  }
+  function renderWeekBar(){
+    var sel = document.getElementById("weekSelect");
+    var html = "";
+    for(var w=1; w<=WEEKS; w++){
+      html += '<option value="' + w + '"' + (w===viewedWeek ? " selected" : "") + '>' +
+        esc(weekLabel(w)) + '</option>';
+    }
+    sel.innerHTML = html;
+    document.getElementById("prevWeek").disabled = viewedWeek <= 1;
+    document.getElementById("nextWeek").disabled = viewedWeek >= WEEKS;
+    document.getElementById("semProgL").textContent = "第 " + viewedWeek + " 周";
+    document.getElementById("semProgBar").style.width = (viewedWeek / WEEKS * 100) + "%";
+    var note = "";
+    if(viewedWeek === 16) note = "期末考周（12/28–1/3）";
+    else if(viewedWeek >= 17) note = "弹性学习周（1/4–1/15）";
+    else if(viewedWeek === curWeekRaw && inSemester) note = "这是本周";
+    document.getElementById("weekNote").textContent = note;
+  }
+
+  function rowHeights(){
+    var wide = window.innerWidth >= 700;
+    return wide ? 92 : 76;
+  }
+  function renderGrid(){
+    var mon = mondayOfWeek(viewedWeek);
+    var h = rowHeights();
+    var html = '<div></div>';
+    for(var d=1; d<=5; d++){
+      var date = addDays(mon, d-1);
+      var isToday = midnight(date).getTime() === midnight(now).getTime();
+      html += '<div class="dayhead' + (isToday ? " todaycol" : "") + '">' + DAYNAMES[d] +
+        '<span>' + (isToday ? "今天 " : "") + fmtMD(date) + '</span></div>';
+    }
+    /* place courses by grid coordinates; empty cells fill the rest */
+    var occupied = {};
+    COURSES.forEach(function(c){
+      if(!c.day) return;
+      for(var p=c.from; p<=c.to; p++) occupied[c.day + "-" + p] = c;
+    });
+    ROWS.forEach(function(r, ri){
+      var gridRow = ri + 2;
+      if(r === "lunch"){
+        html += '<div class="lunch" data-lunch style="grid-row:' + gridRow + '">午休 12:00–13:20</div>';
+        return;
+      }
+      html += '<div class="plabel" data-period="' + r + '" style="grid-row:' + gridRow +
+        ';grid-column:1;height:' + h + 'px"><b>' + r + '</b><span>' + PERIODS[r][0] + '</span></div>';
+      for(var d=1; d<=5; d++){
+        var c = occupied[d + "-" + r];
+        if(c && c.from === r){
+          var span = c.to - c.from + 1;
+          var isNow = inSemester && viewedWeek === curWeekRaw && now.getDay() === d && stateOf(c) === "now";
+          html += '<button class="course' + (isNow ? " now" : "") + '" data-course="' + c.id + '"' +
+            ' style="grid-row:' + gridRow + ' / span ' + span + ';grid-column:' + (d+1) +
+            ';background:' + c.bg + ';border-color:' + c.bd + ';color:' + c.tx + ';--acc:' + c.acc + '">' +
+            (isNow ? '<span class="badge-now">上课中</span>' : '') +
+            '<span class="cname">' + esc(c.short || c.name) + '</span>' +
+            '<span class="croom">' + esc(c.room) + '</span>' +
+            '<span class="cteacher">' + esc(c.teacher) + '</span></button>';
+        } else if(!c){
+          html += '<div class="cell" style="grid-row:' + gridRow + ';grid-column:' + (d+1) +
+            ';height:' + h + 'px"></div>';
+        }
+      }
+    });
+    var grid = document.getElementById("grid");
+    grid.innerHTML = html;
+    bindCourseButtons(grid);
+    requestAnimationFrame(placeNowLine);
+  }
+
+  function placeNowLine(){
+    var grid = document.getElementById("grid");
+    var old = grid.querySelector(".nowline");
+    if(old) old.remove();
+    if(!inSemester || viewedWeek !== curWeekRaw) return;
+    var dow = now.getDay();
+    if(dow < 1 || dow > 5) return;
+    var t = now.getHours()*60 + now.getMinutes();
+    var segs = [];
+    [2,3,4].forEach(function(p){ segs.push({s:mins(PERIODS[p][0]), e:mins(PERIODS[p][1]),
+      el:grid.querySelector('[data-period="' + p + '"]')}); });
+    segs.push({s:mins("12:00"), e:mins("13:20"), el:grid.querySelector("[data-lunch]")});
+    [6,7,8].forEach(function(p){ segs.push({s:mins(PERIODS[p][0]), e:mins(PERIODS[p][1]),
+      el:grid.querySelector('[data-period="' + p + '"]')}); });
+    if(t < segs[0].s || t > segs[segs.length-1].e) return;
+    var y = null;
+    for(var i=0; i<segs.length; i++){
+      var a = segs[i], top = a.el.offsetTop, bot = top + a.el.offsetHeight;
+      if(t >= a.s && t <= a.e){ y = top + (t - a.s) / (a.e - a.s) * (bot - top); break; }
+      if(i+1 < segs.length && t > a.e && t < segs[i+1].s){
+        var nTop = segs[i+1].el.offsetTop;
+        y = bot + (t - a.e) / (segs[i+1].s - a.e) * (nTop - bot); break;
+      }
+    }
+    if(y === null) return;
+    var line = document.createElement("div");
+    line.className = "nowline";
+    line.style.top = y + "px";
+    var hh = String(now.getHours()).padStart(2,"0"), mm = String(now.getMinutes()).padStart(2,"0");
+    line.innerHTML = "<em>" + hh + ":" + mm + "</em>";
+    grid.appendChild(line);
+  }
+
+  /* ===== course list ===== */
+  function renderList(){
+    document.getElementById("courseList").innerHTML = COURSES.map(function(c){
+      return '<button class="card" data-course="' + c.id + '" style="background:' + c.bg +
+        ';border-color:' + c.bd + '">' +
+        '<span class="cdot" style="background:' + c.acc + '"></span><span>' +
+        '<h3>' + esc(c.name) +
+        '<span class="tag" style="color:' + c.tx + ';border-color:' + c.bd + '">' + c.type + ' · ' + c.credits + ' 学分</span></h3>' +
+        '<p>' + esc(scheduleText(c)) + '</p>' +
+        '<p>教师：' + esc(c.teacher) + ' · ' + (c.room ? "教室 " + esc(c.room) : "时间地点未注明") + '</p>' +
+        '</span></button>';
+    }).join("");
+    bindCourseButtons(document.getElementById("courseList"));
+  }
+
+  /* ===== detail sheet ===== */
+  var overlay = document.getElementById("overlay");
+  function openCourse(id){
+    var c = COURSES.filter(function(x){ return x.id === id; })[0];
+    if(!c) return;
+    document.getElementById("sheet").innerHTML =
+      '<div class="frog" data-frog aria-hidden="true"></div>' +
+      '<span class="tag" style="color:' + c.tx + ';border-color:' + c.bd + ';background:' + c.bg + '">' +
+        c.type + ' · ' + c.credits + ' 学分</span>' +
+      '<h3 id="sheetTitle" style="margin-top:10px;color:' + c.tx + '">' + esc(c.name) + '</h3>' +
+      '<div class="rows">' +
+        '<div class="r"><b>时间</b><span>' + esc(scheduleText(c)) + '</span></div>' +
+        (c.day ? '<div class="r"><b>节次</b><span>第 ' + c.from + '–' + c.to + ' 节</span></div>' : '') +
+        '<div class="r"><b>教师</b><span>' + esc(c.teacher) + '</span></div>' +
+        '<div class="r"><b>教室</b><span>' + (c.room ? esc(c.room) : "时间地点未注明（集中营队 / 跨校）") + '</span></div>' +
+        '<div class="r"><b>学期</b><span>115学年度第一学期 · 全学期每周固定' + (c.day ? '' : '（无固定节次）') + '</span></div>' +
+      '</div>' +
+      '<button class="closebtn" id="closeSheet">知道了</button>';
+    paintFrogs(document.getElementById("sheet"));
+    overlay.classList.add("open");
+    document.getElementById("closeSheet").addEventListener("click", closeSheet);
+    document.getElementById("closeSheet").focus();
+  }
+  function closeSheet(){ overlay.classList.remove("open"); }
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+  function bindCourseButtons(root){
+    root.querySelectorAll("[data-course]").forEach(function(el){
+      el.addEventListener("click", function(){ openCourse(el.getAttribute("data-course")); });
+    });
+  }
+
+  /* ===== week switching ===== */
+  function setWeek(w){
+    viewedWeek = Math.min(WEEKS, Math.max(1, w));
+    renderWeekBar(); renderGrid();
+  }
+  document.getElementById("prevWeek").addEventListener("click", function(){ setWeek(viewedWeek-1); });
+  document.getElementById("nextWeek").addEventListener("click", function(){ setWeek(viewedWeek+1); });
+  document.getElementById("weekSelect").addEventListener("change", function(e){ setWeek(+e.target.value); });
+  var touchX = null;
+  var wrap = document.getElementById("gridWrap");
+  wrap.addEventListener("touchstart", function(e){ touchX = e.touches[0].clientX; }, {passive:true});
+  wrap.addEventListener("touchend", function(e){
+    if(touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if(Math.abs(dx) > 60) setWeek(viewedWeek + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, {passive:true});
+  window.addEventListener("resize", function(){ renderGrid(); });
+
+  /* ===== widget ===== */
+  function renderWidget(){
+    var list = todayCourses();
+    var head = '<div class="w-head"><div class="frog" data-frog aria-hidden="true"></div><div>' +
+      '<div class="w-title">资工3A课表</div>' +
+      '<div class="w-sub">' + esc(statusText(list)) + '</div></div></div>';
+    var big, note;
+    if(!list.length){
+      big = "今天没课"; note = DAYNAMES[now.getDay()] + " " + fmtMD(now) + " · 小青蛙陪你晃";
+    } else {
+      var cur = list.filter(function(c){ return stateOf(c)==="now"; })[0];
+      var next = list.filter(function(c){ return stateOf(c)==="later"; })[0];
+      if(cur){ big = cur.short || cur.name; note = "上课中 · " + PERIODS[cur.to][1] + " 下课 · " + cur.room; }
+      else if(next){ big = next.short || next.name; note = "下一节 " + PERIODS[next.from][0] + " · " + next.room; }
+      else { big = "都上完了"; note = "今天 " + list.length + " 节课全部结束"; }
+    }
+    var rows = list.map(function(c){
+      var st = stateOf(c);
+      return '<div class="w-row ' + st + '"><span class="dot" style="background:' + c.acc + '"></span>' +
+        '<b>' + courseTime(c) + '</b><span class="wn">' + esc(c.short || c.name) + '</span>' +
+        (st==="now" ? '<span class="badge-now">上课中</span>' : '') +
+        '<span class="wr">' + esc(c.room) + '</span></div>';
+    }).join("");
+    if(!rows) rows = '<div class="w-row"><span class="wn">今天没有课</span></div>';
+    document.getElementById("widget").innerHTML = head +
+      '<div class="w-big">' + esc(big) + '</div><div class="w-note">' + esc(note) + '</div>' +
+      '<div class="w-list">' + rows + '</div>';
+    paintFrogs(document.getElementById("widget"));
+  }
+
+  /* ===== init + minute tick ===== */
+  function renderAll(){
+    now = new Date();
+    curWeekRaw = weekOf(now);
+    inSemester = midnight(now) >= START && midnight(now) <= END;
+    curWeek = Math.min(WEEKS, Math.max(1, curWeekRaw));
+    paintFrogs(document.querySelector(".head"));
+    renderToday(); renderWeekBar(); renderGrid(); renderWidget();
+  }
+  renderList();
+  renderAll();
+  setInterval(renderAll, 30000);
+})();
+</script>
+</body>
+</html>
