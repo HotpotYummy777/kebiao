@@ -114,6 +114,11 @@
       .wrap { max-width: 960px; margin: 0 auto; padding: 22px 16px 40px; }
       .frog { display: block; flex: none; }
       .frog svg { display: block; width: 100%; height: 100%; }
+      /* frog animation: gentle sway like the other timetable */
+      .frog { transform-origin: 50% 88%; animation: frogSway 3.2s ease-in-out infinite; }
+      @keyframes frogSway { 0%,100% { transform: rotate(-2.2deg) translateY(0); } 50% { transform: rotate(2.2deg) translateY(-2px); } }
+      @media (prefers-reduced-motion: reduce) { .frog { animation: none; } }
+
 
       /* ---------- header ---------- */
       .head { display: flex; align-items: center; gap: 14px; }
