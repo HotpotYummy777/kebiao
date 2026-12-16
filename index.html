@@ -465,7 +465,7 @@
         return;
       }
       html += '<div class="plabel" data-period="' + r + '" style="grid-row:' + gridRow +
-        ';grid-column:1;height:' + h + 'px"><b>' + r + '</b><span>' + PERIODS[r][0] + '</span></div>';
+        ';grid-column:1;height:' + h + 'px"><b>' + r + '</b><span>' + PERIODS[r][0] + '<br>' + PERIODS[r][1] + '</span></div>';
       for(var d=1; d<=5; d++){
         var c = occupied[d + "-" + r];
         if(c && c.from === r){
