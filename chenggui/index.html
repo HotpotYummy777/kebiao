@@ -942,7 +942,7 @@
         // 背景格 + 节次栏
         PERIODS.forEach(function (p) {
           html += '<div class="gutter" data-period="' + p.n + '" style="grid-column:1;grid-row:' + gridRow(p.n) + '">' +
-            '<span class="g-num">' + p.n + '</span><span class="g-time">' + p.start + "</span></div>";
+            '<span class="g-num">' + p.n + '</span><span class="g-time">' + p.start + "<br>–" + p.end + "</span></div>";
           for (var dd = 1; dd <= 5; dd++) {
             var t = inTerm && viewWeek === curWeek && dd === todayDow;
             html += '<div class="cell' + (t ? " is-today" : "") + '" style="grid-column:' + (dd + 1) +
