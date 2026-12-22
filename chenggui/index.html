@@ -190,7 +190,7 @@
       .today-list .t-badge.next { background: var(--today-pill-bg); color: var(--today-pill-ink); }
       .today-list li.is-now { border-color: var(--now); box-shadow: 0 0 0 1.5px var(--now); }
       .today-list li.is-done { opacity: 0.62; }
-      /* 下课后想宝宝：每节课后 5 分钟 */
+      /* 想宝宝：每节课后 5 分钟 */
       .today-list li.missrow { border: 2px dashed rgba(224,80,122,.55); background: rgba(255,240,246,.72); }
       .today-list li.missrow::before { background: #e0507a; }
       .today-list .miss-heart { color:#e0507a; font-size:18px; line-height:1; }
@@ -991,7 +991,7 @@
             (c.room ? '<span class="c-room">' + c.room + "</span>" : '<span class="c-room">场地资料未注明</span>') +
             (teacher ? '<span class="c-teacher">' + teacher + "</span>" : "") +
             '<span class="c-time">' + periodRange(c.start, c.end) + "</span>" +
-            '<span class="cmiss">♥ 下课后想宝宝 5 分钟</span>' +
+            '<span class="cmiss">♥ 想宝宝 5 分钟</span>' +
             "</button>";
         });
         grid.innerHTML = html;
@@ -1111,7 +1111,7 @@
             '<span class="row-meta">第 ' + c.weekStart + "–" + c.weekEnd + " 周 · " + c.schedule + "<br>" +
             (teacher ? "教师：" + teacher : '<span class="unknown">教师：资料未注明</span>') + " · " +
             (c.room ? c.room : '<span class="unknown">教室：资料未注明</span>') +
-            "<br>♥ 下课后想宝宝 5 分钟" +
+            "<br>♥ 想宝宝 5 分钟" +
             "</span></span></button>";
         }).join("");
         list.querySelectorAll(".row").forEach(function (btn) {
@@ -1154,7 +1154,7 @@
           fact("周次", weekFact(c)) +
           fact("教师", unknown(teacherText(c.teachers))) +
           fact("教室", unknown(c.room)) +
-          fact("想宝宝", "下课后 " + missRange(c) + " · 5 分钟") +
+          fact("想宝宝", missRange(c) + " · 5 分钟") +
           (c.credits ? fact("学时学分", c.credits) : "");
         showSheet(c.cat, c.name, c.tag + " · 第 " + viewWeek + " 周", facts, c.note);
       }
