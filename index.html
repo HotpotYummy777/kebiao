@@ -67,6 +67,19 @@
   .trow.now{border-color:#e53935;border-width:3px;background:rgba(255,252,238,.92)}
   .trow.done{opacity:.55}
   .badge-now{background:#e53935;color:#fff;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  /* 下课后想宝宝：每节课后 5 分钟 */
+  .missrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;border:2px dashed rgba(224,80,122,.55);
+    background:rgba(255,240,246,.72);border-radius:20px;padding:10px 16px;margin:-2px 0 10px 26px;position:relative;z-index:1}
+  .missrow .heart{color:#e0507a;font-size:20px;line-height:1;flex:0 0 auto}
+  .missrow .mtime{font-weight:900;color:#b03060;white-space:nowrap;font-size:15px}
+  .missrow .mname{font-weight:900;color:#8e2450;font-size:16px}
+  .missrow .mnote{color:#a15a76;font-weight:600;font-size:13.5px}
+  .missrow.now{border-style:solid;border-color:#e0507a;background:rgba(255,232,242,.95);
+    box-shadow:0 0 0 2px rgba(224,80,122,.22)}
+  .missrow.now .heart{animation:heartbeat 1.1s ease-in-out infinite}
+  .missrow.done{opacity:.5}
+  .badge-miss{background:#e0507a;color:#fff;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.28)}55%{transform:scale(1.05)}}
   .empty-today{position:relative;z-index:1;background:rgba(255,250,230,.55);border:2px solid rgba(255,255,255,.65);
     border-radius:20px;padding:16px;font-weight:700;color:#6d5626;margin-bottom:10px}
   .prog-line{display:flex;justify-content:space-between;align-items:baseline;position:relative;z-index:1;
@@ -94,14 +107,14 @@
   /* ---------- grid ---------- */
   .gridwrap{background:#fffaf0;border:2px solid #f0dcab;border-radius:28px;padding:16px 12px 12px;
     margin-top:12px;box-shadow:0 10px 24px rgba(196,160,60,.16)}
-  .grid{position:relative;display:grid;grid-template-columns:46px repeat(5,1fr);gap:6px}
+  .grid{position:relative;display:grid;grid-template-columns:58px repeat(5,1fr);gap:6px}
   .dayhead{text-align:center;background:#fdf0cd;border-radius:16px;padding:9px 2px;font-weight:900;font-size:16px}
   .dayhead span{display:block;font-size:13px;color:#8a6f3c;font-weight:700;margin-top:1px}
   .dayhead.todaycol{background:linear-gradient(120deg,#f6c945,#b9cf6d);color:#3d2c14}
   .dayhead.todaycol span{color:#5c4a1e}
   .plabel{background:#fdf0cd;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
   .plabel b{color:#2f7d32;font-size:17px}
-  .plabel span{font-size:11.5px;color:#8a6f3c;font-weight:700}
+  .plabel span{font-size:11.5px;color:#8a6f3c;font-weight:700;line-height:1.4;text-align:center;white-space:nowrap}
   .cell{background-color:#fdf6e0;border-radius:16px;
     background-image:radial-gradient(#eedcae 1.4px,transparent 1.5px);background-size:18px 18px}
   .course{border:2px solid;border-radius:16px;padding:10px 8px 8px;text-align:left;position:relative;overflow:hidden;
@@ -112,6 +125,8 @@
   .course .cteacher{font-size:11.5px;color:#97804f;font-weight:600}
   .course.now{border-color:#e53935!important;border-width:3px;box-shadow:0 0 0 2px rgba(229,57,53,.25)}
   .course .badge-now{align-self:flex-start;margin-bottom:2px}
+  .course .cmiss{margin-top:auto;align-self:flex-start;color:#b03060;background:rgba(255,255,255,.6);
+    font-size:11.5px;font-weight:900;line-height:1.35;padding:3px 8px;border-radius:999px}
   .lunch{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:#2f7d32;font-weight:900;font-size:14.5px;padding:4px 2px}
   .lunch::before,.lunch::after{content:"";flex:1;border-top:3px dashed #a9c98e}
   .nowline{position:absolute;left:0;right:0;height:3px;background:#e53935;border-radius:2px;z-index:5;pointer-events:none}
@@ -127,6 +142,7 @@
   .card h3{margin:0;font-size:clamp(18px,4.8vw,23px);font-weight:900;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .tag{font-size:12.5px;font-weight:900;padding:3px 12px;border-radius:999px;border:1.5px solid;background:rgba(255,255,255,.55)}
   .card p{margin:7px 0 0;color:#6d5626;font-weight:600;font-size:15px;line-height:1.55}
+  .card p.missline{color:#b03060;font-weight:800}
   .foot{margin:26px 6px 0;color:#97804f;font-size:14px;line-height:1.7;font-weight:600}
   /* ---------- modal ---------- */
   .overlay{position:fixed;inset:0;background:rgba(61,44,20,.45);z-index:50;display:none;
@@ -147,20 +163,22 @@
     .sheet{border-radius:28px}
     .course .cname{font-size:17px}
     .course .croom{font-size:13px}
-    .grid{grid-template-columns:64px repeat(5,1fr);gap:8px}
+    .grid{grid-template-columns:72px repeat(5,1fr);gap:8px}
     .head .frog{width:116px;height:116px}
     .today .frog{width:96px;height:96px;top:44px}
   }
   @media(max-width:420px){
     .app{padding:18px 12px 40px}
     .head .frog{width:72px;height:72px}
-    .grid{grid-template-columns:38px repeat(5,1fr);gap:4px}
+    .grid{grid-template-columns:52px repeat(5,1fr);gap:4px}
     .course{padding:9px 5px 6px}
     .course .cname{font-size:12.5px}
     .course .croom{font-size:10.5px}
     .course .cteacher{display:none}
     .dayhead{font-size:14px}
     .today{padding:20px 16px 16px}
+    .missrow{margin-left:12px;padding:9px 13px}
+    .course .cmiss{font-size:10px;padding:2px 6px}
     .card{padding:17px 16px}
   }
   /* frog animation: gentle sway, sprout wiggle, blinking */
@@ -170,7 +188,8 @@
   @keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
   @keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
   @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-  @media(prefers-reduced-motion:reduce){.frog *{animation:none!important}.bar i{transition:none}}
+  @media(prefers-reduced-motion:reduce){.frog *{animation:none!important}.bar i{transition:none}
+    .missrow.now .heart{animation:none!important}}
   /* ---------- widget ---------- */
   .widget{display:none}
   html[data-hatch-view="widget"] body{background:transparent;background-image:none;padding:0}
@@ -190,6 +209,8 @@
   .w-row .wr{margin-left:auto;color:#8a6f3c;font-weight:700;white-space:nowrap;font-size:12px}
   .w-row.now{border-color:#e53935;border-width:2.5px}
   .w-row.done{opacity:.5}
+  .w-row.miss{background:rgba(255,240,246,.92);border-color:#f2b8cc;color:#8e2450}
+  .w-row .heart{color:#e0507a;flex:0 0 auto}
   .w-big{font-size:30px;line-height:34px;font-weight:600;margin-top:6px}
   .w-note{font-size:13px;line-height:18px;color:#7a6238;font-weight:700}
   html[data-hatch-size="small"] .w-list,html[data-hatch-size="watch"] .w-list,
@@ -199,12 +220,20 @@
   html[data-hatch-size="watch_round"] .widget{padding:26px}
   html[data-hatch-size="large"] .w-head .frog{width:72px;height:72px}
   html[data-hatch-size="large"] .w-title{font-size:19px}
-  html[data-hatch-size="large"] .w-row{font-size:14.5px;padding:11px 13px}
+  html[data-hatch-size="large"] .w-row{font-size:14px;padding:11px 13px;gap:7px}
   /* medium: head + today's rows only, compact enough for 168px height */
   html[data-hatch-size="medium"] .w-big,html[data-hatch-size="medium"] .w-note{display:none}
   html[data-hatch-size="medium"] .w-head .frog{width:42px;height:42px}
   html[data-hatch-size="medium"] .w-list{margin-top:8px;gap:6px}
   html[data-hatch-size="medium"] .w-row{padding:7px 11px}
+  html[data-hatch-size="medium"] .w-row.miss{display:none}
+  /* small/watch: shrink so a long course name still fits the box */
+  html[data-hatch-size="small"] .w-head .frog,html[data-hatch-size="watch"] .w-head .frog,
+  html[data-hatch-size="watch_round"] .w-head .frog{width:40px;height:40px}
+  html[data-hatch-size="small"] .w-big,html[data-hatch-size="watch"] .w-big,
+  html[data-hatch-size="watch_round"] .w-big{font-size:20px;line-height:25px}
+  html[data-hatch-size="small"] .w-note,html[data-hatch-size="watch"] .w-note,
+  html[data-hatch-size="watch_round"] .w-note{font-size:12px;line-height:16px}
   /* widget on the host's dark surface */
   @media(prefers-color-scheme:dark){
     html[data-hatch-view="widget"] .widget{color:#fff6dd}
@@ -249,14 +278,14 @@
 
   <section class="gridwrap" id="gridWrap" aria-label="一周课表">
     <div class="grid" id="grid"></div>
-    <p class="hint">点任意课程看老师与教室 · 左右滑动可切换周次</p>
+    <p class="hint">点任意课程看老师与教室 · 左右滑动可切换周次 · 每节课下课后想宝宝 5 分钟</p>
   </section>
 
   <h2 class="listhead">本学期课程一览</h2>
   <p class="listsub">共 9 门课 · 24 学分；点任意一门看详情。</p>
   <section id="courseList" aria-label="本学期课程一览"></section>
 
-  <p class="foot">数据来自长荣大学选课清单与课程大纲（115学年度第一学期，2026-09-14 开学，共 18 周；期末考周 12/28–1/3，弹性学习周 1/4–1/15）。「問題解決跨校松」为集中营队 / 跨校课程，无固定节次与教室。</p>
+  <p class="foot">数据来自长荣大学选课清单与课程大纲（115学年度第一学期，2026-09-14 开学，共 18 周；期末考周 12/28–1/3，弹性学习周 1/4–1/15）。「問題解決跨校松」为集中营队 / 跨校课程，无固定节次与教室。每节课下课后留 5 分钟想宝宝，不用太长。</p>
 </main>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -339,6 +368,16 @@
   function fmtMD(d){ return (d.getMonth()+1) + "/" + d.getDate(); }
   function mins(hm){ var p = hm.split(":"); return (+p[0])*60 + (+p[1]); }
   function courseTime(c){ return PERIODS[c.from][0] + "–" + PERIODS[c.to][1]; }
+  var MISS_MIN = 5; /* 每节课下课后想宝宝，不用太长 */
+  function fmtHM(t){ return String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0"); }
+  function missRange(c){ var s = mins(PERIODS[c.to][1]); return [fmtHM(s), fmtHM(s + MISS_MIN)]; }
+  function missState(c){ /* done / now / later, for today's 想宝宝 */
+    var t = now.getHours()*60 + now.getMinutes();
+    var s = mins(PERIODS[c.to][1]);
+    if(t >= s + MISS_MIN) return "done";
+    if(t >= s) return "now";
+    return "later";
+  }
   function scheduleText(c){
     if(!c.day) return "无固定节次（集中营队 / 跨校）";
     return DAYNAMES[c.day] + " " + c.from + "–" + c.to + " 节 · " + courseTime(c);
@@ -368,8 +407,10 @@
     var wk = inSemester ? "第 " + curWeekRaw + " 周" : (midnight(now) < START ? "还没开学" : "学期已结束");
     if(!inSemester) return wk + " · 9/14 开学，共 18 周";
     if(!list.length) return wk + " · 今天没课，小青蛙陪你晃";
+    var miss = list.filter(function(c){ return missState(c)==="now"; })[0];
+    if(miss) return wk + " · 下课啦 · 想宝宝 5 分钟";
     var cur = list.filter(function(c){ return stateOf(c)==="now"; })[0];
-    if(cur) return wk + " · 正在上课 · " + PERIODS[cur.to][1] + " 下课";
+    if(cur) return wk + " · 正在上课 · " + PERIODS[cur.to][1] + " 下课后想宝宝";
     var next = list.filter(function(c){ return stateOf(c)==="later"; })[0];
     if(next) return wk + " · 下一节 " + PERIODS[next.from][0] + " " + (next.short||next.name);
     return wk + " · 今天的课都上完了";
@@ -390,13 +431,19 @@
       pct = Math.round(Math.min(100, Math.max(0, (t - s) / (e - s) * 100)));
     }
     var rows = list.map(function(c){
-      var st = stateOf(c);
+      var st = stateOf(c), ms = missState(c), mr = missRange(c);
       return '<button class="trow ' + st + '" data-course="' + c.id + '">' +
         '<span class="dot" style="background:' + c.acc + '"></span>' +
         '<span class="meta"><span class="time">' + courseTime(c) + '</span>' +
         '<span class="name">' + esc(c.name) + '</span>' +
         (st==="now" ? '<span class="badge-now">上课中</span>' : '') +
-        '<span class="room">' + esc(c.room) + ' · ' + esc(c.teacher) + '</span></span></button>';
+        '<span class="room">' + esc(c.room) + ' · ' + esc(c.teacher) + '</span></span></button>' +
+        '<div class="missrow ' + ms + '" aria-label="下课后想宝宝五分钟">' +
+        '<span class="heart" aria-hidden="true">♥</span>' +
+        '<span class="mtime">' + mr[0] + '–' + mr[1] + '</span>' +
+        '<span class="mname">想宝宝</span>' +
+        (ms==="now" ? '<span class="badge-miss">就是现在</span>' : '') +
+        '<span class="mnote">只想宝宝，5 分钟就好</span></div>';
     }).join("");
     if(!rows){
       rows = '<div class="empty-today">' + (inSemester
@@ -465,7 +512,8 @@
         return;
       }
       html += '<div class="plabel" data-period="' + r + '" style="grid-row:' + gridRow +
-        ';grid-column:1;height:' + h + 'px"><b>' + r + '</b><span>' + PERIODS[r][0] + '<br>' + PERIODS[r][1] + '</span></div>';
+        ';grid-column:1;height:' + h + 'px"><b>' + r + '</b><span>' + PERIODS[r][0] +
+        '<br>–' + PERIODS[r][1] + '</span></div>';
       for(var d=1; d<=5; d++){
         var c = occupied[d + "-" + r];
         if(c && c.from === r){
@@ -477,7 +525,8 @@
             (isNow ? '<span class="badge-now">上课中</span>' : '') +
             '<span class="cname">' + esc(c.short || c.name) + '</span>' +
             '<span class="croom">' + esc(c.room) + '</span>' +
-            '<span class="cteacher">' + esc(c.teacher) + '</span></button>';
+            '<span class="cteacher">' + esc(c.teacher) + '</span>' +
+            '<span class="cmiss">♥ 想宝宝 5 分钟</span></button>';
         } else if(!c){
           html += '<div class="cell" style="grid-row:' + gridRow + ';grid-column:' + (d+1) +
             ';height:' + h + 'px"></div>';
@@ -533,6 +582,7 @@
         '<span class="tag" style="color:' + c.tx + ';border-color:' + c.bd + '">' + c.type + ' · ' + c.credits + ' 学分</span></h3>' +
         '<p>' + esc(scheduleText(c)) + '</p>' +
         '<p>教师：' + esc(c.teacher) + ' · ' + (c.room ? "教室 " + esc(c.room) : "时间地点未注明") + '</p>' +
+        (c.day ? '<p class="missline">♥ 下课后想宝宝 5 分钟 · ' + missRange(c)[0] + '–' + missRange(c)[1] + '</p>' : '') +
         '</span></button>';
     }).join("");
     bindCourseButtons(document.getElementById("courseList"));
@@ -551,6 +601,7 @@
       '<div class="rows">' +
         '<div class="r"><b>时间</b><span>' + esc(scheduleText(c)) + '</span></div>' +
         (c.day ? '<div class="r"><b>节次</b><span>第 ' + c.from + '–' + c.to + ' 节</span></div>' : '') +
+        (c.day ? '<div class="r"><b>下课后</b><span>♥ 想宝宝 5 分钟（' + missRange(c)[0] + '–' + missRange(c)[1] + '）</span></div>' : '') +
         '<div class="r"><b>教师</b><span>' + esc(c.teacher) + '</span></div>' +
         '<div class="r"><b>教室</b><span>' + (c.room ? esc(c.room) : "时间地点未注明（集中营队 / 跨校）") + '</span></div>' +
         '<div class="r"><b>学期</b><span>115学年度第一学期 · 全学期每周固定' + (c.day ? '' : '（无固定节次）') + '</span></div>' +
@@ -599,18 +650,24 @@
     if(!list.length){
       big = "今天没课"; note = DAYNAMES[now.getDay()] + " " + fmtMD(now) + " · 小青蛙陪你晃";
     } else {
+      var miss = list.filter(function(c){ return missState(c)==="now"; })[0];
       var cur = list.filter(function(c){ return stateOf(c)==="now"; })[0];
       var next = list.filter(function(c){ return stateOf(c)==="later"; })[0];
-      if(cur){ big = cur.short || cur.name; note = "上课中 · " + PERIODS[cur.to][1] + " 下课 · " + cur.room; }
+      if(miss){ big = "想宝宝"; note = "下课啦 · 专门想宝宝到 " + missRange(miss)[1]; }
+      else if(cur){ big = cur.short || cur.name; note = "上课中 · " + PERIODS[cur.to][1] + " 下课后想宝宝 · " + cur.room; }
       else if(next){ big = next.short || next.name; note = "下一节 " + PERIODS[next.from][0] + " · " + next.room; }
       else { big = "都上完了"; note = "今天 " + list.length + " 节课全部结束"; }
     }
     var rows = list.map(function(c){
-      var st = stateOf(c);
+      var st = stateOf(c), ms = missState(c), mr = missRange(c);
       return '<div class="w-row ' + st + '"><span class="dot" style="background:' + c.acc + '"></span>' +
-        '<b>' + courseTime(c) + '</b><span class="wn">' + esc(c.short || c.name) + '</span>' +
+        '<b>' + PERIODS[c.from][0] + '</b><span class="wn">' + esc(c.short || c.name) + '</span>' +
         (st==="now" ? '<span class="badge-now">上课中</span>' : '') +
-        '<span class="wr">' + esc(c.room) + '</span></div>';
+        '<span class="wr">' + esc(c.room) + '</span></div>' +
+        '<div class="w-row miss ' + ms + '"><span class="heart" aria-hidden="true">♥</span>' +
+        '<b>' + mr[0] + '</b><span class="wn">想宝宝 5 分钟</span>' +
+        (ms==="now" ? '<span class="badge-miss">就是现在</span>' : '') +
+        '<span class="wr">宝宝</span></div>';
     }).join("");
     if(!rows) rows = '<div class="w-row"><span class="wn">今天没有课</span></div>';
     document.getElementById("widget").innerHTML = head +
