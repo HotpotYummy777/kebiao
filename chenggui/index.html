@@ -190,6 +190,14 @@
       .today-list .t-badge.next { background: var(--today-pill-bg); color: var(--today-pill-ink); }
       .today-list li.is-now { border-color: var(--now); box-shadow: 0 0 0 1.5px var(--now); }
       .today-list li.is-done { opacity: 0.62; }
+      /* 下课后想宝宝：每节课后 5 分钟 */
+      .today-list li.missrow { border: 2px dashed rgba(224,80,122,.55); background: rgba(255,240,246,.72); }
+      .today-list li.missrow::before { background: #e0507a; }
+      .today-list .miss-heart { color:#e0507a; font-size:18px; line-height:1; }
+      .today-list .miss-name { font-weight:900; color:#8e2450; }
+      .today-list li.missrow.is-now { border-style:solid; border-color:#e0507a; box-shadow:0 0 0 2px rgba(224,80,122,.22); }
+      .course .cmiss { margin-top:auto; align-self:flex-start; color:#b03060; background:rgba(255,255,255,.65); font-size:11px; font-weight:900; line-height:1.35; padding:2px 7px; border-radius:999px; }
+      .w-row.missrow { color:#8e2450; font-weight:800; }
       .today-empty { margin: 10px 0 2px; font-size: 15.5px; font-weight: 600; position: relative; z-index: 1; }
       .today-progress { margin-top: 14px; position: relative; z-index: 1; }
       .today-progress-label {
@@ -805,6 +813,11 @@
       function periodRange(start, end) {
         return PERIODS[start - 1].start + "–" + PERIODS[end - 1].end;
       }
+      function fmtMin(m) { return Math.floor(m / 60) + ":" + ("0" + (m % 60)).slice(-2); }
+      function missRange(c) {
+        var e = toMin(PERIODS[c.end - 1].end);
+        return fmtMin(e) + "–" + fmtMin(e + 5);
+      }
 
       var now = new Date();
       var curWeekRaw = currentWeekOf(now);
@@ -882,7 +895,13 @@
             if (mins >= s && mins < e) cur = c;
             if (mins < s && !next) next = c;
           });
-          if (cur) status = "正在上课 · " + PERIODS[cur.end - 1].end + " 下课";
+          var miss = null;
+          list.forEach(function (c) {
+            var e2 = toMin(PERIODS[c.end - 1].end);
+            if (mins >= e2 && mins < e2 + 5) miss = c;
+          });
+          if (miss) status = "下课啦 · 想宝宝 5 分钟";
+          else if (cur) status = "正在上课 · " + PERIODS[cur.end - 1].end + " 下课";
           else if (next) status = "下一节 " + PERIODS[next.start - 1].start + " 开始";
           else status = "今日课程已结束";
         }
@@ -910,6 +929,11 @@
             '<span class="t-time">' + periodRange(c.start, c.end) + "</span>" +
             '<span class="t-name">' + c.name + "</span>" + badge +
             '<span class="t-meta">' + meta + "</span></li>";
+          var missNow = mins >= e && mins < e + 5;
+          html += '<li class="missrow' + (missNow ? " is-now" : mins >= e + 5 ? " is-done" : "") + '">' +
+            '<span class="miss-heart">♥</span><span class="t-time">' + missRange(c) + "</span>" +
+            '<span class="miss-name">想宝宝 5 分钟</span>' +
+            (missNow ? '<span class="t-badge">就是现在</span>' : "") + "</li>";
         });
         html += "</ul>";
         var dayStart = toMin(PERIODS[list[0].start - 1].start);
@@ -967,6 +991,7 @@
             (c.room ? '<span class="c-room">' + c.room + "</span>" : '<span class="c-room">场地资料未注明</span>') +
             (teacher ? '<span class="c-teacher">' + teacher + "</span>" : "") +
             '<span class="c-time">' + periodRange(c.start, c.end) + "</span>" +
+            '<span class="cmiss">♥ 下课后想宝宝 5 分钟</span>' +
             "</button>";
         });
         grid.innerHTML = html;
@@ -1086,6 +1111,7 @@
             '<span class="row-meta">第 ' + c.weekStart + "–" + c.weekEnd + " 周 · " + c.schedule + "<br>" +
             (teacher ? "教师：" + teacher : '<span class="unknown">教师：资料未注明</span>') + " · " +
             (c.room ? c.room : '<span class="unknown">教室：资料未注明</span>') +
+            "<br>♥ 下课后想宝宝 5 分钟" +
             "</span></span></button>";
         }).join("");
         list.querySelectorAll(".row").forEach(function (btn) {
@@ -1128,6 +1154,7 @@
           fact("周次", weekFact(c)) +
           fact("教师", unknown(teacherText(c.teachers))) +
           fact("教室", unknown(c.room)) +
+          fact("想宝宝", "下课后 " + missRange(c) + " · 5 分钟") +
           (c.credits ? fact("学时学分", c.credits) : "");
         showSheet(c.cat, c.name, c.tag + " · 第 " + viewWeek + " 周", facts, c.note);
       }
@@ -1202,7 +1229,13 @@
         });
         var weekLabel = wk < 1 ? "未开学" : wk > TOTAL_WEEKS ? "已结课" : "第" + wk + "周";
         var status, statusNow = false;
+        var missW = null;
+        list.forEach(function (c) {
+          var e2 = toMin(PERIODS[c.end - 1].end);
+          if (mins >= e2 && mins < e2 + 5) missW = c;
+        });
         if (!list.length) status = "今天没课";
+        else if (missW) { status = "想宝宝 5 分钟"; statusNow = true; }
         else if (cur) { status = "上课中 · " + PERIODS[cur.end - 1].end + "下课"; statusNow = true; }
         else if (next) status = "下一节 " + PERIODS[next.start - 1].start;
         else status = "今日已结束";
@@ -1234,10 +1267,14 @@
               PERIODS[c.end - 1].end + "</span></span>" +
               '<span class="w-name">' + widgetName(c) + "</span>" +
               '<span class="w-room">' + shortRoom(c.room) + "</span></li>";
+            var mcls = mins >= e && mins < e + 5 ? " is-now" : mins >= e + 5 ? " is-done" : "";
+            html += '<li class="w-row missrow' + mcls + '"><span class="w-time"><b>' +
+              missRange(c) + '</b></span><span class="w-name">♥ 想宝宝</span>' +
+              '<span class="w-room">5 分钟</span></li>';
           });
           html += "</ul>";
         }
-        el.classList.toggle("w-dense", list.length >= 4);
+        el.classList.toggle("w-dense", list.length >= 2);
         el.innerHTML = html;
       }
 
